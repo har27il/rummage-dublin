@@ -2,7 +2,7 @@
   'use strict';
 
   var vibes = ['grunge', 'y2k', 'streetwear', 'oldmoney'];
-  var budgetQuestion = ["What's your budget? Are you cheap?", [["â‚¬20. I'm literally cheap ðŸ§", 'budget20'], ['â‚¬50. Mid-range menace', 'budget50'], ["Money isn't real. I have aura", 'budgetâˆž']]];
+  var budgetQuestion = ["What's your budget? Are you cheap?", [["€20. I'm literally cheap 🧍", 'budget20'], ['€50. Mid-range menace', 'budget50'], ["Money isn't real. I have aura", 'budget∞']]];
 
   function question(text, answers, level) {
     return { text: text, answers: answers.map(function (label, index) {
@@ -11,21 +11,21 @@
   }
 
   var levelOne = [
-    question('Be honest. Are you unemployed?', ['Unemployed and thriving ðŸ’€', 'Student. Broke. Delulu.', "I resell on Vinted, I'm basically a CEO", 'Employed. Quietly judging everyone'], 1),
-    question('Your screen time last week wasâ€¦', ['9 hours a day. Doom scrolling is cardio', '6-7 hours ðŸ¤· (6-7!!)', "I don't check. I AM the algorithm", '2 hours. I touch grass, unc'], 1),
-    question('Pick your last crash-out:', ['Missed the last Luas home', 'Someone wore my fit first ðŸ˜¤', 'WiFi died mid-game', 'Barista spelt my name wrong. Again.'], 1),
+    question('Be honest. Are you unemployed?', ['Unemployed and thriving 💀', 'Student. Broke. Delulu.', "I resell on Vinted, I'm basically a CEO", 'Employed. Quietly judging everyone'], 1),
+    question('Your screen time last week was…', ['9 hours a day. Doom scrolling is cardio', '6-7 hours 🤷 (6-7!!)', "I don't check. I AM the algorithm", '2 hours. I touch grass, unc'], 1),
+    question('Pick your last crash-out:', ['Missed the last Luas home', 'Someone wore my fit first 😤', 'WiFi died mid-game', 'Barista spelt my name wrong. Again.'], 1),
     question('Your aura right now is:', ['-1000. Villain arc loading', '+1000. Main character, obviously', 'Locked in. Fresh drip only', 'Quiet luxury. Unbothered'], 1)
   ];
 
   var levelTwo = [
     question('Spice bag or chicken fillet roll?', ['Spice bag at 2am, no regrets', "Both. I'm delulu and hungry", 'Chicken fillet roll, Centra royalty', 'Brunch board in Ranelagh, actually'], 2),
-    question("It's lashing rain (again). Your move?", ['Docs on, puddles fear me', 'Fluffy pink coat. Ruined. Worth it', 'Puffer jacket, hood up, locked in', 'Waxed jacket and a flask of tea â˜•'], 2),
+    question("It's lashing rain (again). Your move?", ['Docs on, puddles fear me', 'Fluffy pink coat. Ruined. Worth it', 'Puffer jacket, hood up, locked in', 'Waxed jacket and a flask of tea ☕'], 2),
     question('The Luas is late. You:', ['Walk. Villain arc.', 'Film a TikTok rant about it', 'Lime scooter, no cap', 'Taxi. Obviously.'], 2),
     question('Pick your Irish mammy phrase:', ['"Wear a coat, you\'ll get your death"', '"Is THAT what you\'re wearing out?"', '"There\'s food at home"', '"Don\'t be getting notions"'], 2),
     question('Your Irish dancing era:', ['Quit after one feis. Rebel.', 'Riverdance in my bedroom, iconic', 'Only at weddings after 11pm', 'Watched from the balcony, as one does'], 2),
-    question('Tayto or King?', ['King. I\'m a rebel', "Whatever's pink for the aesthetic", "Whatever the Spar has, I'm not picky", 'Tayto cheese and onion. It\'s heritage ðŸ‡®ðŸ‡ª'], 2),
-    question('Your county GAA jersey isâ€¦', ['Vintage, faded, 1990s', 'Cropped and styled with a mini skirt', 'Worn with Air Forces daily', 'Framed. On the wall.'], 2),
-    question('Pick a Dublin side quest:', ["Gig at Whelan's", 'Grafton Street photo dump ðŸ“¸', 'Sneaker hunt on Drury Street', 'Afternoon tea at the Shelbourne'], 2),
+    question('Tayto or King?', ['King. I\'m a rebel', "Whatever's pink for the aesthetic", "Whatever the Spar has, I'm not picky", 'Tayto cheese and onion. It\'s heritage 🇮🇪'], 2),
+    question('Your county GAA jersey is…', ['Vintage, faded, 1990s', 'Cropped and styled with a mini skirt', 'Worn with Air Forces daily', 'Framed. On the wall.'], 2),
+    question('Pick a Dublin side quest:', ["Gig at Whelan's", 'Grafton Street photo dump 📸', 'Sneaker hunt on Drury Street', 'Afternoon tea at the Shelbourne'], 2),
     question("Someone says 'it's grand'. They mean:", ['It is absolutely not grand', 'Slay, actually', 'Chill, no stress', 'A strongly worded email is coming'], 2)
   ];
 
@@ -79,7 +79,7 @@
     oldmoney: ['Tasteful menace. Expected.', 'Quietly expensive energy.', 'Notions detected, respectfully.'],
     budget20: ['Budget warrior behaviour.', 'Cheap, but spiritually rich.', 'Penneys CFO energy.'],
     budget50: ['Mid-range menace confirmed.', 'A sensible little splurge.', 'Balanced chaos. Respect.'],
-    'budgetâˆž': ['Aura has no price tag.', 'Financial consequences later.', 'The card is trembling.']
+    'budget∞': ['Aura has no price tag.', 'Financial consequences later.', 'The card is trembling.']
   };
 
   function roast(label, value, history) {
