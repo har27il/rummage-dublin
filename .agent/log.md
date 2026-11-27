@@ -8,3 +8,7 @@
 - Fixed double-encoded €/emoji/∞ text in `adaptive.js` and its test.
 - Verified: `node --test` passes 11/11. A headless Chrome QA matrix (4 Vibes × 3 budgets) passed: 6+ own-Vibe items in all 12 combinations, 4 distinct queues per budget, ties spread across Vibes, repeat visits differ, retake resets, no budget cap means none, 0 JS errors. Before the fixes, the same matrix showed 0–3 own-Vibe items at low budgets and identical queues.
 - Skipped at the user's request: /code-review and fresh-tab reviews.
+
+## 2026-11-27 (deploy) · branch mvp · 4fd9b50
+- Published on GitHub Pages from `mvp`: https://har27il.github.io/rummage-dublin/ (landing.html, pitch/deck.html). Made landing and deck links relative, added .nojekyll, and put live links in the README. Pages is static, so no Visitor data is saved there.
+- Verified: all 6 key URLs return 200, and a headless Chrome run of the live quiz (5 questions, then Vibe, Cop or Drop, picks to the Shop site) showed 0 JS errors. Undo with: gh api -X DELETE repos/har27il/rummage-dublin/pages
