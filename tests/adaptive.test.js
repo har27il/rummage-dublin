@@ -48,7 +48,7 @@ test('escalates after two grunge answers', () => {
 });
 
 test('roasts are brief and non-empty for every answer value', () => {
-  ['grunge', 'y2k', 'streetwear', 'oldmoney', 'budget20', 'budget50', 'budgetâˆž'].forEach((value) => {
+  ['grunge', 'y2k', 'streetwear', 'oldmoney', 'budget20', 'budget50', 'budget∞'].forEach((value) => {
     for (let index = 0; index < 20; index += 1) {
       const line = Adaptive.roast('anything', value, [{ question: 'Earlier', value }]);
       assert.ok(line.length > 0);
