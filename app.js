@@ -1,12 +1,10 @@
 const state = { products: [], shops: [], answers: [], vibe: '', budget: Infinity, queue: [], current: 0, picks: [], consent: false };
 const questions = [
-  ['Your group chat says “going out”. You wear:', [['a band tee found in the abyss', 'grunge'], ['tiny shades and a loud little bag', 'y2k'], ['a knit with inherited-looking energy', 'oldmoney'], ['a graphic tee that does all the talking', 'streetwear']]],
-  ['Do you doom scroll?', [['only until the algorithm clocks my fit', 'streetwear'], ['yes, but the 2004 paparazzi photos hit', 'y2k'], ['no, I am busy curating a mysterious life', 'oldmoney'], ['only for obscure gig flyers', 'grunge']]],
-  ['Job status:', [['employed, unfortunately', 'oldmoney'], ['unemployed but aura farming', 'grunge'], ['student, living on vibes and pasta', 'streetwear'], ['side quest entrepreneur', 'y2k']]],
-  ['Brain rot level:', [['mild, still reads menus', 'oldmoney'], ['6–7, sends memes as punctuation', 'streetwear'], ['terminal, knows every 2000s sound', 'y2k'], ['offline enough to own a CD player', 'grunge']]],
-  ['Your ideal find has:', [['a little damage and a big backstory', 'grunge'], ['sparkle, satin or a suspiciously tiny pocket', 'y2k'], ['a label your aunt would approve of', 'oldmoney'], ['a print that makes strangers stare', 'streetwear']]],
-  ['Budget check:', [["€20, I’m broke", 'budget20'], ['€50', 'budget50'], ["money isn’t real", 'budget∞']]],
-  ['Pick a Saturday plot:', [['rummaging, then a basement gig', 'grunge'], ['coffee, photos, outfit change, repeat', 'y2k'], ['market stroll with an overconfident tote', 'oldmoney'], ['finding a tee then making it everyone’s problem', 'streetwear']]]
+  ['Be honest. Are you unemployed?', [['Unemployed and thriving 💀', 'grunge'], ['Student. Broke. Delulu.', 'y2k'], ["I resell on Vinted, I'm basically a CEO", 'streetwear'], ['Employed. Quietly judging everyone', 'oldmoney']]],
+  ["What's your budget? Are you cheap?", [["€20. I'm literally cheap 🧍", 'budget20'], ['€50. Mid-range menace', 'budget50'], ["Money isn't real. I have aura", 'budget∞']]],
+  ['Your screen time last week was…', [['9 hours a day. Doom scrolling is cardio', 'grunge'], ['6-7 hours 🤷 (6-7!!)', 'y2k'], ["I don't check. I AM the algorithm", 'streetwear'], ['2 hours. I touch grass, unc', 'oldmoney']]],
+  ['Pick your last crash-out:', [['Missed the last Luas home', 'grunge'], ['Someone wore my fit first 😤', 'y2k'], ['WiFi died mid-game', 'streetwear'], ['Barista spelt my name wrong. Again.', 'oldmoney']]],
+  ['Your aura right now is:', [['-1000. Villain arc loading', 'grunge'], ['+1000. Main character, obviously', 'y2k'], ['Locked in. Fresh drip only', 'streetwear'], ['Quiet luxury. Unbothered', 'oldmoney']]]
 ];
 const vibeCopy = { grunge: ['Certified Grunge Goblin', 'Your wardrobe has lore, texture and excellent headphones.'], y2k: ['Y2K Chaos Angel', 'Tiny bag. Huge energy. The flash is permanently on.'], oldmoney: ['Old Money Cosplayer', 'Quiet flex, loud knitwear, zero notes.'], streetwear: ['Streetwear Menace', 'The graphic tee has entered the chat.'] };
 const $ = (id) => document.getElementById(id);
