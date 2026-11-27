@@ -12,12 +12,16 @@
 <body>
   <main>
     <section class="hero section">
-      <p class="eyebrow">DUBLIN'S VINTAGE SIDE QUEST</p>
-      <h1>Rummage<br><span>Dublin</span></h1>
-      <p class="hero-copy">Dublin vintage, but make it a quest.</p>
-      <a class="button button-dark" href="/">Take the quiz <b>→</b></a>
+      <div class="hero-copy-block">
+        <p class="eyebrow">DUBLIN'S VINTAGE SIDE QUEST</p>
+        <h1>Rummage<br><span>Dublin</span></h1>
+        <p class="hero-copy">Dublin vintage, but make it a quest.</p>
+        <a class="button button-dark" href="/">Take the quiz <b>→</b></a>
+      </div>
+      <div class="hero-collage" id="hero-collage" aria-label="Fresh vintage finds from Dublin Shops"></div>
       <p class="hero-sticker">FITS WITH<br>LORE ✦</p>
     </section>
+    <div class="ticker" aria-label="Rummage Dublin highlights"><div>NO CAP <i>•</i> 100% SECOND-HAND <i>•</i> DUBLIN DRIP <i>•</i> COP OR DROP <i>•</i> AURA +1000 <i>•</i> NO CAP <i>•</i> 100% SECOND-HAND <i>•</i> DUBLIN DRIP <i>•</i> COP OR DROP <i>•</i> AURA +1000 <i>•</i></div></div>
 
     <section class="problem section">
       <p class="eyebrow">THE PLOT</p>
@@ -33,6 +37,16 @@
         <article><b>01</b><h3>Get clocked</h3><p>Take a five-question unhinged Vibe quiz.</p></article>
         <article><b>02</b><h3>Receive the lore</h3><p>Get a shareable Vibe card for the group chat.</p></article>
         <article><b>03</b><h3>Cop or Drop</h3><p>Swipe real pieces. Every pick goes straight to the Shop's own site.</p></article>
+      </div>
+    </section>
+
+    <section class="questions section">
+      <p class="eyebrow">THE SCIENCE (TRUST US)</p>
+      <h2>5 unhinged questions.<br>One devastatingly accurate Vibe.</h2>
+      <div class="question-stickers">
+        <p>“Be honest. Are you unemployed?” <span>💀</span></p>
+        <p>“What's your budget? Are you cheap?” <span>🧍</span></p>
+        <p>“Your aura right now is:” <span>+1000</span></p>
       </div>
     </section>
 
@@ -75,6 +89,13 @@
     };
     Promise.all([fetch('data/products.json').then((r) => r.json()), fetch('data/shops.json').then((r) => r.json())]).then(([products, shops]) => {
       const shopNames = new Map(shops.map((shop) => [shop.id, shop.name]));
+      const collage = document.getElementById('hero-collage');
+      products.slice(0, 6).forEach((product) => {
+        const card = document.createElement('a');
+        card.className = 'hero-photo'; card.href = product.url; card.target = '_blank'; card.rel = 'noopener'; card.setAttribute('aria-label', product.title);
+        const image = productImage(product); image.loading = 'eager';
+        card.append(image); collage.append(card);
+      });
       const selected = ['grunge', 'y2k', 'oldmoney', 'streetwear'].flatMap((vibe) => products.filter((product) => product.vibe === vibe).slice(0, 2));
       const productGrid = document.getElementById('products');
       selected.forEach((product) => {
