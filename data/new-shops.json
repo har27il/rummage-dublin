@@ -1,0 +1,184 @@
+{
+  "shops": [
+    {
+      "id": "ani-vintage",
+      "name": "Ani Vintage",
+      "address": "Dublin, Ireland",
+      "hours": "Online Shop — check website",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ani+Vintage+Dublin",
+      "instagram": "https://www.instagram.com/anivintage/",
+      "website": "https://anivintage.com"
+    },
+    {
+      "id": "vindee-vintage",
+      "name": "Vindee Vintage",
+      "address": "Dublin, Ireland",
+      "hours": "Online Shop — check website",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Vindee+Vintage+Dublin",
+      "instagram": "https://www.instagram.com/vindeevintage/",
+      "website": "https://vindeevintage.com"
+    }
+  ],
+  "products": [
+    {
+      "id": "ani-vintage-16009624715599",
+      "shopId": "ani-vintage",
+      "title": "1 of 1 Silver-tone Crochet Bag Charm",
+      "price": 45,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0527/8538/1538/files/1-of-1-silver-tone-crochet-bag-charm-bag-charm-ani-vintage-3906848.jpg?v=1774346059",
+      "url": "https://anivintage.com/products/1-of-1-silver-tone-crochet-bag-charm-copy-4",
+      "vibe": "y2k"
+    },
+    {
+      "id": "ani-vintage-16009619046735",
+      "shopId": "ani-vintage",
+      "title": "1 of 1 Silver-tone Crochet Bag Charm",
+      "price": 50,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0527/8538/1538/files/IMG_2509.jpg?v=1774270572",
+      "url": "https://anivintage.com/products/1-of-1-silver-tone-crochet-bag-charm-copy-3",
+      "vibe": "oldmoney"
+    },
+    {
+      "id": "ani-vintage-16009604497743",
+      "shopId": "ani-vintage",
+      "title": "1 of 1 Silver-tone Crochet Bag Charm",
+      "price": 50,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0527/8538/1538/files/1-of-1-silver-tone-crochet-bag-charm-bag-charm-ani-vintage-4843915.jpg?v=1774346055",
+      "url": "https://anivintage.com/products/1-of-1-silver-tone-crochet-bag-charm-copy-2",
+      "vibe": "grunge"
+    },
+    {
+      "id": "ani-vintage-16009550168399",
+      "shopId": "ani-vintage",
+      "title": "1 of 1 Silver-tone Crochet Bag Charm",
+      "price": 50,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0527/8538/1538/files/1-of-1-silver-tone-crochet-bag-charm-bag-charm-ani-vintage-6303682.jpg?v=1774346065",
+      "url": "https://anivintage.com/products/1-of-1-silver-tone-crochet-bag-charm-copy-1",
+      "vibe": "streetwear"
+    },
+    {
+      "id": "ani-vintage-16009509896527",
+      "shopId": "ani-vintage",
+      "title": "1 of 1 Silver-tone Crochet Bag Charm",
+      "price": 50,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0527/8538/1538/files/1-of-1-silver-tone-crochet-bag-charm-bag-charm-ani-vintage-9335782.jpg?v=1774346062",
+      "url": "https://anivintage.com/products/1-of-1-silver-tone-crochet-bag-charm-copy",
+      "vibe": "y2k"
+    },
+    {
+      "id": "ani-vintage-16009505702223",
+      "shopId": "ani-vintage",
+      "title": "1 of 1 Silver-tone Crochet Bag Charm",
+      "price": 50,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0527/8538/1538/files/1-of-1-silver-tone-crochet-bag-charm-bag-charm-ani-vintage-7046128.jpg?v=1774346059",
+      "url": "https://anivintage.com/products/1-of-1-silver-tone-crochet-bag-charm",
+      "vibe": "oldmoney"
+    },
+    {
+      "id": "ani-vintage-15077332320591",
+      "shopId": "ani-vintage",
+      "title": "Grey Tweed Wool Bow",
+      "price": 2.5,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0527/8538/1538/files/IMG_8117.heic?v=1737114263",
+      "url": "https://anivintage.com/products/grey-tweed-wool-bow",
+      "vibe": "grunge"
+    },
+    {
+      "id": "ani-vintage-15077329830223",
+      "shopId": "ani-vintage",
+      "title": "Milk Wool Bow",
+      "price": 2.5,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0527/8538/1538/files/IMG_8115.heic?v=1737027219",
+      "url": "https://anivintage.com/products/milk-wool-bow",
+      "vibe": "streetwear"
+    },
+    {
+      "id": "vindee-vintage-9907890127189",
+      "shopId": "vindee-vintage",
+      "title": "Levi's Denim Women's Shorts UK10",
+      "price": 35,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0582/3643/6657/files/1_1b9a9364-dac5-44b3-8160-b02e0599e565.jpg?v=1745675034",
+      "url": "https://vindeevintage.com/products/levis-denim-womens-shorts-uk10",
+      "vibe": "streetwear"
+    },
+    {
+      "id": "vindee-vintage-9907886817621",
+      "shopId": "vindee-vintage",
+      "title": "Levi's Denim Women's Skirt UK8",
+      "price": 38,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0582/3643/6657/files/1_db8414ac-5f78-4e5c-a632-aca323fd630a.jpg?v=1745674650",
+      "url": "https://vindeevintage.com/products/levis-denim-womens-shorts-uk14-copy-1",
+      "vibe": "grunge"
+    },
+    {
+      "id": "vindee-vintage-9907882721621",
+      "shopId": "vindee-vintage",
+      "title": "Levi's 512 Denim Women's Shorts UK12",
+      "price": 30,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0582/3643/6657/files/1_44fda3c5-19f8-4cf1-9681-2a7f7911e54c.jpg?v=1745673799",
+      "url": "https://vindeevintage.com/products/levis-denim-womens-floral-shorts-uk14-copy",
+      "vibe": "y2k"
+    },
+    {
+      "id": "vindee-vintage-9797878415701",
+      "shopId": "vindee-vintage",
+      "title": "Pink Cable Knit Jumper UK14",
+      "price": 30,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0582/3643/6657/files/1_24a2d8ac-aa77-4542-80c7-8baf6125b323.jpg?v=1739650167",
+      "url": "https://vindeevintage.com/products/pink-cable-knit-jumper-uk14",
+      "vibe": "oldmoney"
+    },
+    {
+      "id": "vindee-vintage-9797877858645",
+      "shopId": "vindee-vintage",
+      "title": "Grey Knit Jumper UK12",
+      "price": 30,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0582/3643/6657/files/1_465920e3-38ed-48bf-a919-64cde5325f6b.jpg?v=1739649982",
+      "url": "https://vindeevintage.com/products/grey-knit-jumper-uk12",
+      "vibe": "streetwear"
+    },
+    {
+      "id": "vindee-vintage-9797876777301",
+      "shopId": "vindee-vintage",
+      "title": "High Neck Brown Knit Jumper UK8",
+      "price": 30,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0582/3643/6657/files/Vindee_Products_1.jpg?v=1739649885",
+      "url": "https://vindeevintage.com/products/high-neck-brown-knit-jumper-uk8",
+      "vibe": "grunge"
+    },
+    {
+      "id": "vindee-vintage-9797876613461",
+      "shopId": "vindee-vintage",
+      "title": "Cream Cable Knit Jumper UK10",
+      "price": 30,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0582/3643/6657/files/1_6528e90e-0233-4c92-be20-a7808ad067b9.jpg?v=1739649772",
+      "url": "https://vindeevintage.com/products/cream-cable-knit-jumper-uk10",
+      "vibe": "y2k"
+    },
+    {
+      "id": "vindee-vintage-9797876449621",
+      "shopId": "vindee-vintage",
+      "title": "Grey Jumper UK10",
+      "price": 30,
+      "currency": "EUR",
+      "image": "https://cdn.shopify.com/s/files/1/0582/3643/6657/files/1_a85aa6b3-5296-4b89-9b81-e11a831e1b07.jpg?v=1739649663",
+      "url": "https://vindeevintage.com/products/grey-jumper-uk10",
+      "vibe": "oldmoney"
+    }
+  ]
+}
