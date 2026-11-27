@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rummage Dublin — find your vibe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section id="landing" class="screen landing">
+      <p class="eyebrow">DUBLIN VINTAGE, BUT MAKE IT A QUEST</p>
+      <h1>Rummage<br><span>Dublin</span></h1>
+      <p class="big-copy">Find the fit. Find the Shop. Leave with main-character energy.</p>
+      <button class="primary" id="start-button">Find your Vibe <span>→</span></button>
+      <p class="tiny">7 chaotic questions · zero email forms</p>
+    </section>
+
+    <section id="quiz" class="screen hidden" aria-live="polite">
+      <div class="progress"><span id="progress-bar"></span></div>
+      <p class="eyebrow" id="question-count"></p>
+      <h2 id="question-text"></h2>
+      <div id="answers" class="answer-list"></div>
+      <label class="consent"><input type="checkbox" id="consent"> <span>I'm 16 or older and OK with my anonymous answers being saved.</span></label>
+      <p class="tiny">Leave this unticked and nothing is sent or saved.</p>
+    </section>
+
+    <section id="result" class="screen hidden">
+      <p class="eyebrow">YOUR OFFICIAL VIBE RECEIPT</p>
+      <div class="vibe-card" id="vibe-card">
+        <p>RUMMAGE DUBLIN™</p><strong id="vibe-title"></strong><span id="vibe-line"></span><em>100% second-hand certified</em>
+      </div>
+      <div class="button-row"><button class="secondary" id="download-button">Download</button><button class="primary small" id="share-button">Share</button></div>
+      <button class="primary" id="cop-button">Cop or Drop <span>→</span></button>
+    </section>
+
+    <section id="swipe" class="screen hidden">
+      <p class="eyebrow">COP OR DROP</p>
+      <h2>Swipe with intent.</h2>
+      <p class="tiny" id="swipe-note"></p>
+      <article id="product-card" class="product-card" aria-live="polite"></article>
+      <div class="swipe-actions"><button class="drop" id="drop-button" aria-label="Drop this product">✕ <span>DROP</span></button><button class="cop" id="cop-now-button" aria-label="Cop this product">♥ <span>COP</span></button></div>
+      <button class="text-button" id="finish-button">See my picks →</button>
+    </section>
+
+    <section id="picks" class="screen hidden">
+      <p class="eyebrow">THE COPPED FILES</p>
+      <h2>Your picks</h2>
+      <div id="picks-grid" class="product-grid"></div>
+      <button class="primary" id="shops-button">Meet the Shops <span>→</span></button>
+    </section>
+
+    <section id="shops" class="screen hidden">
+      <p class="eyebrow">IRL RUMMAGE LOCATIONS</p>
+      <h2>Visit the Shops</h2>
+      <div id="shops-list" class="shops-list"></div>
+      <button class="text-button" id="again-button">Take the quiz again ↻</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
