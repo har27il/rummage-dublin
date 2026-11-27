@@ -1,0 +1,12 @@
+[
+  {
+    "id": "placeholder-1",
+    "shopId": "placeholder-shop",
+    "title": "Placeholder 90s Denim Jacket",
+    "price": 45,
+    "currency": "EUR",
+    "image": "https://placehold.co/600x800?text=Product",
+    "url": "https://example.com/products/placeholder-1",
+    "vibe": "grunge"
+  }
+]

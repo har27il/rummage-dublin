@@ -1,0 +1,11 @@
+[
+  {
+    "id": "placeholder-shop",
+    "name": "Placeholder Shop",
+    "address": "1 Example Street, Dublin 2",
+    "hours": "Check website",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dublin",
+    "instagram": "",
+    "website": "https://example.com"
+  }
+]
