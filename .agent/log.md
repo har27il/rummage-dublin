@@ -1,0 +1,4 @@
+## 2026-11-27 · branch mvp · up to d4851dd
+- Built the Rummage Dublin MVP: a Gen Z Vibe quiz, Vibe card, Cop or Drop (records cop or drop), picks, Shop cards, a 16+ consent gate with anonymous event saving to local `data/responses.jsonl`, and a pitch landing page (`landing.html`). Coding by Codex (gpt-5.6-terra) in the herdr tab. Data from 36 HD products across 3 Shops: Siopaella, A Store Is Born, 35 Vintage.
+- Verified: `node --test` passes 6/6. The new swipe test failed on the pre-fix code (7956bdd~1) and passes now. A headless Chrome click-through at 390px covered all 6 quiz screens plus the landing page, with 0px sideways overflow and no JS errors. All 36 product images return HTTP 200 and are at least 1000px.
+- Skipped at the user's request (time): /code-review, /security-review and the fresh-tab review.
