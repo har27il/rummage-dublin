@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rummage Dublin — Dublin vintage, but make it a quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <main>
+    <section class="hero section">
+      <p class="eyebrow">DUBLIN'S VINTAGE SIDE QUEST</p>
+      <h1>Rummage<br><span>Dublin</span></h1>
+      <p class="hero-copy">Dublin vintage, but make it a quest.</p>
+      <a class="button button-dark" href="/">Take the quiz <b>→</b></a>
+      <p class="hero-sticker">FITS WITH<br>LORE ✦</p>
+    </section>
+
+    <section class="problem section">
+      <p class="eyebrow">THE PLOT</p>
+      <h2>Great Dublin vintage is hiding in plain sight.</h2>
+      <p>Gen Z is secondhand obsessed, but often starts on apps like Vinted. Meanwhile, independent Dublin vintage Shops with excellent own sites get fewer visits.</p>
+      <a class="source" href="https://www.irishtimes.com/ireland/2026/06/30/vintage-stores-confident-of-survival-despite-competition-from-online-giant-vinted/" target="_blank" rel="noopener">Read the Irish Times story ↗</a>
+    </section>
+
+    <section class="how section">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>Less searching.<br>More serving.</h2>
+      <div class="steps">
+        <article><b>01</b><h3>Get clocked</h3><p>Take a seven-question unhinged Vibe quiz.</p></article>
+        <article><b>02</b><h3>Receive the lore</h3><p>Get a shareable Vibe card for the group chat.</p></article>
+        <article><b>03</b><h3>Cop or Drop</h3><p>Swipe real pieces. Every pick goes straight to the Shop's own site.</p></article>
+      </div>
+    </section>
+
+    <section class="rails section">
+      <div class="section-head"><p class="eyebrow">FRESH FROM THE RAILS</p><span>REAL PIECES, REAL SHOPS</span></div>
+      <h2>Start the rummage.</h2>
+      <div class="products" id="products" aria-live="polite"></div>
+    </section>
+
+    <section class="shop-section section">
+      <p class="eyebrow">THE IRL LOCATIONS</p>
+      <h2>Meet the Shops.</h2>
+      <div class="shops" id="shops"></div>
+    </section>
+
+    <section class="data section">
+      <p class="eyebrow">FOR SHOPS</p>
+      <h2>Trend intel, without the creepy bit.</h2>
+      <p>Rummage saves anonymous Vibes, Cops, Drops and clicks only after a Visitor ticks the 16+ consent box. That turns into a clearer read on what Gen Z wants. No names. No emails.</p>
+      <div class="data-tags"><span>VIBES</span><span>COPS</span><span>DROPS</span><span>CLICKS</span></div>
+    </section>
+
+    <section class="final section">
+      <p class="eyebrow">YOUR WARDROBE HAS BEEN WAITING</p>
+      <h2>Find your<br><span>Vibe.</span></h2>
+      <a class="button button-lime" href="/">Take the quiz <b>→</b></a>
+    </section>
+  </main>
+  <script>
+    const imageUrl = (url, width) => url.replace(/width=\d+$/, `width=${width}`);
+    const productImage = (product) => {
+      const image = document.createElement('img');
+      image.src = imageUrl(product.image, 1200);
+      image.srcset = `${imageUrl(product.image, 600)} 600w, ${imageUrl(product.image, 1200)} 1200w, ${imageUrl(product.image, 1800)} 1800w`;
+      image.sizes = '(max-width: 600px) 50vw, 300px';
+      image.alt = product.title;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      return image;
+    };
+    Promise.all([fetch('data/products.json').then((r) => r.json()), fetch('data/shops.json').then((r) => r.json())]).then(([products, shops]) => {
+      const shopNames = new Map(shops.map((shop) => [shop.id, shop.name]));
+      const selected = ['grunge', 'y2k', 'oldmoney', 'streetwear'].flatMap((vibe) => products.filter((product) => product.vibe === vibe).slice(0, 2));
+      const productGrid = document.getElementById('products');
+      selected.forEach((product) => {
+        const card = document.createElement('a');
+        card.className = 'product'; card.href = product.url; card.target = '_blank'; card.rel = 'noopener';
+        const copy = document.createElement('div');
+        copy.innerHTML = `<p class="product-vibe">${product.vibe}</p><h3>${product.title}</h3><p>€${product.price} · ${shopNames.get(product.shopId) || 'Dublin Shop'}</p>`;
+        card.append(productImage(product), copy); productGrid.append(card);
+      });
+      const shopList = document.getElementById('shops');
+      shops.forEach((shop) => {
+        const card = document.createElement('article'); card.className = 'shop';
+        card.innerHTML = `<h3>${shop.name}</h3><p>${shop.address}<br>${shop.hours}</p><div><a href="${shop.mapUrl}" target="_blank" rel="noopener">Map ↗</a>${shop.instagram ? ` <a href="${shop.instagram}" target="_blank" rel="noopener">Instagram ↗</a>` : ''} <a href="${shop.website}" target="_blank" rel="noopener">Website ↗</a></div>`;
+        shopList.append(card);
+      });
+    });
+  </script>
+</body>
+</html>
