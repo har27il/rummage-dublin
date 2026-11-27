@@ -23,13 +23,24 @@ h2 { font-size:clamp(34px,11vw,42px); }
 
 @media (min-width:700px) {
   main { max-width:720px; }
-  .screen { padding:48px 52px 56px; }
+  .screen { height:100vh; min-height:0; overflow:hidden; padding:24px 52px; }
   #quiz { background:var(--ink); color:var(--paper); }
   #quiz h2, #quiz .eyebrow, #quiz .consent, #quiz .tiny { color:var(--paper); }
   #quiz h2 { font-size:clamp(42px,4vw,58px); }
+  #quiz .consent { margin-top:0; }
   .answer-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
   .answer-list button { min-height:118px; padding:22px; border:3px solid var(--ink); box-shadow:6px 6px 0 var(--pink); background:var(--paper); color:var(--ink); font-size:17px; font-weight:bold; line-height:1.35; transition:transform .15s,box-shadow .15s; }
   .answer-list button:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--lime); }
+  #result { gap:10px; }
+  #result .vibe-card { align-self:center; width:auto; height:62vh; max-height:62vh; }
+  #swipe { gap:8px; }
+  #swipe h2 { font-size:40px; }
+  #swipe .product-card img { height:min(48vh,350px); max-height:48vh; aspect-ratio:auto; object-fit:cover; }
+  #picks { gap:12px; }
+  #picks .pick img { height:min(28vh,170px); max-height:28vh; aspect-ratio:auto; object-fit:cover; }
+  #shops { gap:14px; }
+  #shops .shop { padding:13px; }
+  #shops .shop p { margin:8px 0; }
   .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
   .shops-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .shop { min-width:0; }
