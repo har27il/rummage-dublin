@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rummage Dublin — Backup Pitch</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#111;color:#111;font-family:Arial Black,Impact,sans-serif;overflow:hidden}.slide{display:none;min-height:100vh;padding:7vh 9vw;background:#ffec3d;position:relative}.slide.active{display:flex;flex-direction:column;justify-content:center}.pink{background:#ff4fa3}.blue{background:#58d5ff}.lime{background:#bbff4d}.orange{background:#ff8a3d}h1{font-size:clamp(3rem,9vw,9rem);line-height:.84;max-width:12ch;margin:0;letter-spacing:-.08em}p{font:clamp(1.3rem,2.6vw,2.6rem)/1.12 Arial,sans-serif;font-weight:800;max-width:30ch;margin:1.4rem 0}.sticker{border:5px solid #111;background:white;padding:.35em .65em;transform:rotate(-5deg);display:inline-block;box-shadow:8px 8px #111;font-size:clamp(1rem,2vw,1.6rem);width:max-content}.shot{position:absolute;right:7vw;bottom:8vh;width:min(36vw,480px);border:7px solid #111;box-shadow:14px 14px #111;transform:rotate(4deg);max-height:62vh;object-fit:cover}.count{position:absolute;bottom:3vh;left:9vw;font:700 1rem Arial,sans-serif}.hint{position:absolute;bottom:3vh;right:9vw;font:700 1rem Arial,sans-serif}@media(max-width:700px){.shot{opacity:.45;width:75vw}}
+  </style>
+</head>
+<body>
+  <section class="slide pink active"><span class="sticker">THE PROBLEM</span><h1>Vintage shops need eyeballs.</h1><p>Gen Z scrolls Vinted; Dublin shops lose visits.</p><small>Irish Times, June 2026 · Nine Crows</small></section>
+  <section class="slide blue"><span class="sticker">THE IDEA</span><h1>Rummage<br>Dublin.</h1><p>Unhinged quiz → shareable Vibe card → Cop or Drop → real shop links.</p><img class="shot" src="../docs/screenshots/3-vibe-card.png" alt="Rummage Vibe card"></section>
+  <section class="slide lime"><span class="sticker">THE DEMO</span><h1>Make thrift<br>feel like<br>a game.</h1><p>Discover pieces. Swipe taste. Buy direct.</p><img class="shot" src="../docs/screenshots/2-quiz.png" alt="Rummage quiz"></section>
+  <section class="slide orange"><span class="sticker">THE DATA PLAN</span><h1>Taste data,<br>with consent.</h1><p>16+ opt-in: quiz, Vibe, swipes, clicks. Future shop reports reveal demand.</p></section>
+  <section class="slide pink"><span class="sticker">NEXT UP</span><h1>More shops.<br>Public launch.<br>Taste report.</h1><p>Today: 36 products from Siopaella, A Store Is Born, and 35 Vintage.</p><img class="shot" src="../docs/screenshots/6-shops.png" alt="Rummage shops"></section>
+  <div class="count" id="count">1 / 5</div><div class="hint">← → keys</div>
+  <script>const slides=[...document.querySelectorAll('.slide')];let i=0;function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,x)=>s.classList.toggle('active',x===i));count.textContent=`${i+1} / ${slides.length}`}addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){show(i+1)}if(e.key==='ArrowLeft'){show(i-1)}});addEventListener('click',()=>show(i+1));</script>
+</body>
+</html>
