@@ -1,11 +1,29 @@
 [
   {
-    "id": "placeholder-shop",
-    "name": "Placeholder Shop",
-    "address": "1 Example Street, Dublin 2",
-    "hours": "Check website",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dublin",
+    "id": "siopaella",
+    "name": "Siopaella",
+    "address": "Crow Street, Temple Bar & Wicklow Street, Dublin 2",
+    "hours": "Check website for opening hours",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Siopaella+Dublin",
     "instagram": "",
-    "website": "https://example.com"
+    "website": "https://siopaella.com"
+  },
+  {
+    "id": "a-store-is-born",
+    "name": "A Store Is Born",
+    "address": "Clarendon Street, Dublin 2",
+    "hours": "Saturdays only (check website)",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=A+Store+Is+Born+Dublin",
+    "instagram": "",
+    "website": "https://astoreisborn.ie"
+  },
+  {
+    "id": "35-vintage",
+    "name": "35 Vintage",
+    "address": "Fade Street, Dublin 2",
+    "hours": "Check website for opening hours",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=35+Vintage+Fade+Street+Dublin",
+    "instagram": "",
+    "website": "https://35vintage.ie"
   }
 ]
