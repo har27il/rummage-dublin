@@ -2,6 +2,14 @@
 
 **Dublin vintage, but make it a quest.**
 
+## ▶ Try it live
+
+- **Landing page:** https://har27il.github.io/rummage-dublin/landing.html
+- **Quiz:** https://har27il.github.io/rummage-dublin/
+- **Pitch deck:** https://har27il.github.io/rummage-dublin/pitch/deck.html
+
+(The live demo saves no Visitor data, because GitHub Pages only serves files.)
+
 Rummage Dublin is a Gen Z quiz that sends people to Dublin's independent vintage Shops. Visitors answer 5 unhinged, Irish-flavoured questions that react to their answers, get a shareable Vibe card, and then play **Cop or Drop** on real pieces. Every pick links straight to the Shop's own website.
 
 ![Landing page](docs/screenshots/readme-1-landing.png)
