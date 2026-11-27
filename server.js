@@ -10,10 +10,11 @@ function validEvent(event) {
   if (!event || typeof event !== 'object' || Array.isArray(event) || event.consent !== true || !EVENT_TYPES.has(event.type)) return false;
   if (typeof event.sessionId !== 'string' || event.sessionId.length < 1 || event.sessionId.length > 100) return false;
   if (typeof event.timestamp !== 'string' || Number.isNaN(Date.parse(event.timestamp))) return false;
-  const required = { quiz_answer: ['sessionId', 'type', 'answer', 'timestamp', 'consent'], vibe: ['sessionId', 'type', 'vibe', 'timestamp', 'consent'], swipe: ['sessionId', 'type', 'productId', 'timestamp', 'consent'], click: ['sessionId', 'type', 'productId', 'timestamp', 'consent'] }[event.type];
+  const required = { quiz_answer: ['sessionId', 'type', 'answer', 'timestamp', 'consent'], vibe: ['sessionId', 'type', 'vibe', 'timestamp', 'consent'], swipe: ['sessionId', 'type', 'productId', 'decision', 'timestamp', 'consent'], click: ['sessionId', 'type', 'productId', 'timestamp', 'consent'] }[event.type];
   if (Object.keys(event).length !== required.length || !required.every((key) => Object.hasOwn(event, key))) return false;
   const value = event.answer || event.vibe || event.productId;
-  return typeof value === 'string' && value.length > 0 && value.length <= 500;
+  if (typeof value !== 'string' || value.length === 0 || value.length > 500) return false;
+  return event.type !== 'swipe' || event.decision === 'cop' || event.decision === 'drop';
 }
 
 function send(response, status, body, type = 'text/plain; charset=utf-8') {

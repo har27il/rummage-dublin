@@ -29,6 +29,14 @@ test('appends one valid consented event', async () => {
   assert.equal(response.status, 201);
   assert.equal(fs.readFileSync(responseFile, 'utf8').trim().split('\n').length, 1);
 });
+test('saves a cop decision and rejects an unknown swipe decision', async () => {
+  const swipe = { sessionId: 'swipe-session', type: 'swipe', productId: 'product-1', decision: 'cop', timestamp: '2026-01-01T00:00:00.000Z', consent: true };
+  let response = await fetch(`${baseUrl}/api/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(swipe) });
+  assert.equal(response.status, 201);
+  assert.equal(JSON.parse(fs.readFileSync(responseFile, 'utf8').trim().split('\n').at(-1)).decision, 'cop');
+  response = await fetch(`${baseUrl}/api/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...swipe, decision: 'maybe' }) });
+  assert.equal(response.status, 400);
+});
 test('rejects missing consent without appending', async () => {
   const before = fs.readFileSync(responseFile, 'utf8');
   const response = await fetch(`${baseUrl}/api/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...event, consent: false }) });
