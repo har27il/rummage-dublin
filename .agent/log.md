@@ -2,3 +2,9 @@
 - Built the Rummage Dublin MVP: a Gen Z Vibe quiz, Vibe card, Cop or Drop (records cop or drop), picks, Shop cards, a 16+ consent gate with anonymous event saving to local `data/responses.jsonl`, and a pitch landing page (`landing.html`). Coding by Codex (gpt-5.6-terra) in the herdr tab. Data from 36 HD products across 3 Shops: Siopaella, A Store Is Born, 35 Vintage.
 - Verified: `node --test` passes 6/6. The new swipe test failed on the pre-fix code (7956bdd~1) and passes now. A headless Chrome click-through at 390px covered all 6 quiz screens plus the landing page, with 0px sideways overflow and no JS errors. All 36 product images return HTTP 200 and are at least 1000px.
 - Skipped at the user's request (time): /code-review, /security-review and the fresh-tab review.
+
+## 2026-11-27 (later) · branch mvp · up to a7aa7f8
+- Quiz v2: an adaptive question engine (`adaptive.js`) that escalates through Irish Gen Z questions, with a roast after each answer and the budget question always 2nd. Vibe matching fixes: random tie-break, at least 6 own-Vibe products at every budget with "Stretch pick" items, shuffled order. Added Vinted and Depop secondhand search links, a laptop no-scroll layout, landing page v2, the 8-slide funny deck (`pitch/deck.html`, with v1 kept as `pitch/deck-v1.html`) and a README with photo-free screenshots. Merged the `issues` branch (privacy notice, hosting proposal, 2 Shop importers for review), closing #2–#5.
+- Fixed double-encoded €/emoji/∞ text in `adaptive.js` and its test.
+- Verified: `node --test` passes 11/11. A headless Chrome QA matrix (4 Vibes × 3 budgets) passed: 6+ own-Vibe items in all 12 combinations, 4 distinct queues per budget, ties spread across Vibes, repeat visits differ, retake resets, no budget cap means none, 0 JS errors. Before the fixes, the same matrix showed 0–3 own-Vibe items at low budgets and identical queues.
+- Skipped at the user's request: /code-review and fresh-tab reviews.
