@@ -15,8 +15,11 @@ html, body { width:100%; max-width:100%; overflow-x:clip; }
 button { max-width:100%; }
 img { max-width:100%; }
 main, .screen { width:100%; max-width:100%; }
-h1, h2, h3, strong { overflow-wrap:anywhere; }
-h1 { font-size:clamp(58px,17vw,82px); }
+h1, h2, h3, strong { overflow-wrap:break-word; }
+/* Sized so the longest word ("RUMMAGE" ≈ 5.5em, "STREETWEAR" ≈ 7.2em) fits its box whole. */
+h1 { font-size:min(82px, calc((100vw - 40px) / 5.7)); }
+.vibe-card { container-type:inline-size; }
+.vibe-card strong { font-size:min(68px, calc(100cqi / 7.5)); }
 h2 { font-size:clamp(34px,11vw,42px); }
 .button-row, .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .button-row button, .pick { min-width:0; }

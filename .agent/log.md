@@ -12,3 +12,7 @@
 ## 2026-11-27 (deploy) · branch mvp · 4fd9b50
 - Published on GitHub Pages from `mvp`: https://har27il.github.io/rummage-dublin/ (landing.html, pitch/deck.html). Made landing and deck links relative, added .nojekyll, and put live links in the README. Pages is static, so no Visitor data is saved there.
 - Verified: all 6 key URLs return 200, and a headless Chrome run of the live quiz (5 questions, then Vibe, Cop or Drop, picks to the Shop site) showed 0 JS errors. Undo with: gh api -X DELETE repos/har27il/rummage-dublin/pages
+
+## 2026-11-28 · branch claude/wizardly-ritchie-jh3flh → mvp
+- Fixed mobile headlines splitting mid-word ("RUMMAG / E", "COSPLAYE / R"). `overflow-wrap:anywhere` plus a fixed minimum font size let words break on phones under ~450px. The landing `h1` and the Vibe card title are now sized to their box (Vibe card via container query units), with `overflow-wrap:break-word` kept only as a fallback.
+- Verified: at widths 320–520px, the widest word ("RUMMAGE", "STREETWEAR") now fits its box (before: overflowed at every phone width). Screenshots on iPhone SE, iPhone 14 Pro and 1440px desktop look right. `node --test` passes 11/11.
