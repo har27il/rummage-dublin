@@ -25,18 +25,11 @@ test('Cop or Drop always has at least 6 pieces, with no repeats', () => {
   }
 });
 
-test('card has a 4-piece starter pack from the right Vibe and section, plus 4 callouts', () => {
+test('card has a 4-item starter pack and 4 callouts', () => {
   for (const vibe of vibes) for (const section of Vibes.SECTIONS) {
     const card = Vibes.cardContent(products, vibe, section);
     assert.equal(card.pack.length, 4);
-    for (const piece of card.pack) {
-      if (piece.product) {
-        assert.equal(piece.product.vibe, vibe);
-        assert.ok(Vibes.fitsSection(piece.product, section));
-      } else {
-        assert.ok(piece.emoji);
-      }
-    }
+    for (const item of card.pack) assert.ok(item.emoji && item.label, `${vibe} ${section}`);
     assert.deepEqual(card.callouts.map(([label]) => label), ['Toxic trait', 'Roman Empire', 'Red flag', 'Most likely to']);
     assert.ok(card.aura && card.stat.length === 2);
   }

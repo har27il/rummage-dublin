@@ -1,10 +1,9 @@
 (function (root) {
   'use strict';
 
-  // Draws a 1080×1920 (Instagram story) Vibe card: a "starter pack" of real shop pieces,
-  // the Vibe name, four "this is so me" callouts and aura stats.
-  // Product photos come from Shopify's CDN, which sends Access-Control-Allow-Origin: *,
-  // so with crossOrigin="anonymous" the canvas can still be exported for Share / Save.
+  // Draws a 1080×1920 (Instagram story) Vibe card: a "starter pack" of relatable items with
+  // joke labels, the Vibe name, four "this is so me" callouts and aura stats.
+  // Only text and emoji are drawn, so the canvas can always be exported for Share / Save.
   var W = 1080, H = 1920, PAD = 64;
   var INK = '#15101f';
   var EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
@@ -31,31 +30,8 @@
     return min || 30;
   }
 
-  function loadImage(src) {
-    return new Promise(function (resolve) {
-      var img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = function () { resolve(img); };
-      img.onerror = function () { resolve(null); };
-      img.src = src;
-    });
-  }
 
-  function smallImage(url) { return String(url).replace(/width=\d+$/, 'width=600'); }
-
-  // Draw an image cropped to fill the box (like CSS object-fit: cover).
-  function cover(ctx, img, x, y, w, h) {
-    var s = Math.max(w / img.width, h / img.height);
-    var sw = w / s, sh = h / s;
-    ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
-  }
-
-  function shortLabel(title) {
-    var t = String(title).replace(/\s*-\s*Size.*$/i, '').replace(/\.$/, '');
-    return t.length > 30 ? t.slice(0, 28).replace(/\s+\S*$/, '') + '…' : t;
-  }
-
-  function drawPack(ctx, card, images, x, y, w, h) {
+  function drawPack(ctx, card, x, y, w, h) {
     // White meme panel with the classic "starter pack" title.
     ctx.fillStyle = INK; ctx.fillRect(x + 16, y + 16, w, h);
     ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, h);
@@ -70,7 +46,7 @@
     ctx.textAlign = 'left';
     var gy = y + 40 + tl.length * ts * 1.05 + 20;
 
-    // 2×2 grid of pieces, each slightly tilted like cut-outs.
+    // 2×2 grid of items, each slightly tilted like cut-outs.
     var gap = 28, cw = (w - gap * 3) / 2, chh = (y + h - gy - gap) / 2 - gap / 2;
     var imgH = chh - 74;
     var tilts = [-2.5, 2, 1.5, -2];
@@ -81,32 +57,20 @@
       ctx.translate(cx + cw / 2, cy + chh / 2);
       ctx.rotate(tilts[i] * Math.PI / 180);
       ctx.translate(-cw / 2, -chh / 2);
-      var img = images[i];
-      if (img) {
-        cover(ctx, img, 0, 0, cw, imgH);
-      } else {
-        ctx.fillStyle = card.theme.card; ctx.fillRect(0, 0, cw, imgH);
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.font = Math.round(imgH * 0.6) + 'px ' + EMOJI_FONT;
-        ctx.fillText(piece.emoji || '✨', cw / 2, imgH / 2 + 6);
-        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      }
+      // Sticker tile: big emoji on paper, joke label underneath.
+      ctx.fillStyle = '#f6f1e7'; ctx.fillRect(0, 0, cw, imgH);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = Math.round(imgH * 0.62) + 'px ' + EMOJI_FONT;
+      ctx.fillText(piece.emoji, cw / 2, imgH / 2 + 8);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeRect(0, 0, cw, imgH);
-      ctx.fillStyle = INK;
-      if (piece.product) {
-        ctx.font = '500 25px ' + MONO;
-        ctx.fillText(shortLabel(piece.product.title), 2, imgH + 34);
-        ctx.font = '24px ' + MONO;
-        ctx.fillText('€' + piece.product.price + ' · ' + (piece.shopName || 'Dublin'), 2, imgH + 64);
-      } else {
-        ctx.font = '500 25px ' + MONO;
-        ctx.fillText('the vibe (free)', 2, imgH + 34);
-      }
+      ctx.fillStyle = INK; ctx.font = '500 27px ' + MONO;
+      wrap(ctx, piece.label, cw - 4).slice(0, 2).forEach(function (l, j) { ctx.fillText(l, 2, imgH + 34 + j * 32); });
       ctx.restore();
     });
   }
 
-  function draw(canvas, card, images, opts) {
+  function draw(canvas, card, opts) {
     opts = opts || {};
     var t = card.theme;
     canvas.width = W; canvas.height = H;
@@ -123,7 +87,7 @@
 
     // Starter pack
     var packY = 132, packH = 800;
-    drawPack(ctx, card, images, PAD, packY, W - PAD * 2 - 16, packH);
+    drawPack(ctx, card, PAD, packY, W - PAD * 2 - 16, packH);
 
     // Vibe name
     var y = packY + packH + 130;
@@ -184,12 +148,9 @@
     ]).catch(function () {});
   }
 
-  // Loads fonts and product photos, then draws. Resolves with the canvas.
+  // Loads the web fonts, then draws. Resolves with the canvas.
   function render(canvas, card, opts) {
-    var loads = card.pack.map(function (p) { return p.product ? loadImage(smallImage(p.product.image)) : Promise.resolve(null); });
-    return Promise.all([fontsReady()].concat(loads)).then(function (r) {
-      return draw(canvas, card, r.slice(1), opts);
-    });
+    return fontsReady().then(function () { return draw(canvas, card, opts); });
   }
 
   root.VibeCard = { render: render, W: W, H: H };

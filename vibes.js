@@ -1,15 +1,20 @@
 (function (root) {
   'use strict';
 
-  // The four Vibes. Names and callouts are gender-neutral; the starter-pack pieces and
-  // filler emoji follow the shopping section the Visitor picks (menswear / womenswear / both).
+  // The four Vibes. Names and callouts are gender-neutral; the starter-pack items follow
+  // the shopping section the Visitor picks (menswear / womenswear / both). The starter pack is
+  // relatable objects with joke labels, not Shop products (those are in Cop or Drop).
   // Each callout slot has two options so friends comparing cards don't all get the same lines.
   var VIBES = {
     y2k: {
       name: 'Y2K Chaos Agent',
       line: 'Low battery, high aura.',
       theme: { card: '#ff4fa3', ink: '#15101f' },
-      filler: { menswear: ['📟', '🕶️', '💿', '📸'], womenswear: ['🦋', '📸', '💿', '💅'], both: ['📟', '🦋', '💿', '📸'] },
+      pack: {
+        menswear: [['🕶️', 'chrome shades, indoors'], ['📟', 'a pager "for the aesthetic"'], ['📸', 'a digicam from eBay'], ['💿', 'the 2007 playlist']],
+        womenswear: [['🦋', 'butterfly clips, unironically'], ['📸', 'a digicam from eBay'], ['💅', 'nails done, rent not'], ['💿', 'the 2007 playlist']],
+        both: [['🕶️', 'chrome shades, indoors'], ['🦋', 'butterfly clips, unironically'], ['📸', 'a digicam from eBay'], ['💿', 'the 2007 playlist']]
+      },
       callouts: {
         'Toxic trait': ['thinks 2% battery is plenty for a night out', 'takes 400 photos, posts zero'],
         'Roman Empire': ['that Snapchat streak you lost in 2019', 'the Bebo era you were too young for'],
@@ -22,7 +27,11 @@
       name: 'Certified Grunge Goblin',
       line: 'Your wardrobe has lore.',
       theme: { card: '#231d2b', ink: '#d7ff27' },
-      filler: { menswear: ['🎸', '🥾', '🎧', '📼'], womenswear: ['🖤', '🎧', '🥀', '📼'], both: ['🎸', '🎧', '🖤', '📼'] },
+      pack: {
+        menswear: [['🎧', 'wired headphones (no music)'], ['🥾', 'Docs that have seen things'], ['🧥', 'no coat in November'], ['🎸', 'knows 1 song on guitar']],
+        womenswear: [['🎧', 'wired headphones (no music)'], ['🖤', "yesterday's eyeliner"], ['🧥', 'no coat in November'], ['🥀', 'a dead rose. Symbolic.']],
+        both: [['🎧', 'wired headphones (no music)'], ['🥾', 'Docs that have seen things'], ['🧥', 'no coat in November'], ['🖤', "yesterday's eyeliner"]]
+      },
       callouts: {
         'Toxic trait': ['says "I\'m not even hungry", then demolishes a 2am spice bag', 'replies to texts 3 business days later'],
         'Roman Empire': ["a gig at Whelan's you won't stop talking about", 'the band you liked before they got famous'],
@@ -35,7 +44,11 @@
       name: 'Old Money Cosplayer',
       line: 'Quiet flex, loud knitwear.',
       theme: { card: '#f4ecd8', ink: '#173528' },
-      filler: { menswear: ['🎾', '⛵', '⌚', '🥂'], womenswear: ['🎾', '🦢', '🎀', '🥂'], both: ['🎾', '⛵', '🥂', '🧶'] },
+      pack: {
+        menswear: [['🎾', 'a racket, never used'], ['⌚', 'a watch "from grandad"'], ['⛵', 'talks about "the boat"'], ['🥂', '"just a little prosecco"']],
+        womenswear: [['🎾', 'a tennis skirt, never played'], ['🎀', 'a bow on everything'], ['🥂', '"just a little prosecco"'], ['🧣', 'a scarf "from Paris" (Penneys)']],
+        both: [['🎾', 'a racket, never used'], ['⛵', 'talks about "the boat"'], ['🥂', '"just a little prosecco"'], ['🧶', 'a jumper worn as a cape']]
+      },
       callouts: {
         'Toxic trait': ['calls a €5 oat latte "a little treat". Daily.', 'says "notions" about everyone else\'s notions'],
         'Roman Empire': ['the Shelbourne afternoon tea you went to once', 'a holiday in Kinsale three summers ago'],
@@ -48,7 +61,11 @@
       name: 'Streetwear Menace',
       line: 'The graphic tee has entered the chat.',
       theme: { card: '#ff7a1a', ink: '#15101f' },
-      filler: { menswear: ['👟', '🧢', '🛹', '📦'], womenswear: ['👟', '🛍️', '🧢', '✨'], both: ['👟', '🧢', '🛹', '💸'] },
+      pack: {
+        menswear: [['👟', 'kicks with 0 creases'], ['🧢', 'cap on, even indoors'], ['📱', 'resell app open 24/7'], ['💸', '€3 left after the drop']],
+        womenswear: [['👟', 'kicks with 0 creases'], ['🛍️', 'a tote "for the aesthetic"'], ['📱', 'resell app open 24/7'], ['💸', '€3 left after the drop']],
+        both: [['👟', 'kicks with 0 creases'], ['🧢', 'cap on, even indoors'], ['📱', 'resell app open 24/7'], ['💸', '€3 left after the drop']]
+      },
       callouts: {
         'Toxic trait': ["won't walk in the rain if the kicks are new", 'checks resell prices before buying lunch'],
         'Roman Empire': ['the drop you missed by 4 seconds', 'the Air Forces you creased in 2021'],
@@ -81,14 +98,9 @@
     return out;
   }
 
-  // Up to 4 starter-pack pieces: real own-Vibe products for the section, then emoji filler.
-  function starterPack(products, vibe, section, random) {
-    section = normalSection(section);
-    var pieces = shuffle(products.filter(function (p) { return p.vibe === vibe && fitsSection(p, section); }), random)
-      .slice(0, 4).map(function (p) { return { product: p }; });
-    var filler = VIBES[vibe].filler[section];
-    for (var i = 0; pieces.length < 4; i += 1) pieces.push({ emoji: filler[i % filler.length] });
-    return pieces;
+  // The 4 starter-pack items for this Vibe and section: [emoji, label].
+  function starterPack(vibe, section) {
+    return VIBES[vibe].pack[normalSection(section)].map(function (item) { return { emoji: item[0], label: item[1] }; });
   }
 
   // Everything a card needs, picked once so the screen and the shared image match.
@@ -96,7 +108,7 @@
     var v = VIBES[vibe];
     var callouts = Object.keys(v.callouts).map(function (label) { return [label, pick(v.callouts[label], random)]; });
     return { vibe: vibe, name: v.name, line: v.line, theme: v.theme, callouts: callouts,
-      aura: pick(AURA, random), stat: v.stat, pack: starterPack(products, vibe, section, random) };
+      aura: pick(AURA, random), stat: v.stat, pack: starterPack(vibe, section) };
   }
 
   // Cop or Drop queue: own-Vibe pieces within budget, then cheapest own-Vibe "stretch" picks,

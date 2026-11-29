@@ -38,7 +38,6 @@ function renderSectionStep() { const [question, answers] = sectionStep; $('quest
 function shareUrl() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
 function renderCard() {
   const card = Vibes.cardContent(state.products, state.vibe, state.section);
-  card.pack.forEach((piece) => { if (piece.product) piece.shopName = state.shops.find((shop) => shop.id === piece.product.shopId)?.name; });
   state.card = card; state.cardFile = null;
   $('vibe-title').textContent = card.name;
   $('vibe-canvas').setAttribute('aria-label', `${card.name}: ${card.callouts.map(([label, text]) => `${label}: ${text}`).join('. ')}`);
