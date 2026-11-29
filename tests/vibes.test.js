@@ -25,11 +25,13 @@ test('Cop or Drop always has at least 6 pieces, with no repeats', () => {
   }
 });
 
-test('card has a 4-item starter pack and 4 callouts', () => {
+test('card has a meme whose template file exists, and 4 callouts', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
   for (const vibe of vibes) for (const section of Vibes.SECTIONS) {
     const card = Vibes.cardContent(products, vibe, section);
-    assert.equal(card.pack.length, 4);
-    for (const item of card.pack) assert.ok(item.emoji && item.label, `${vibe} ${section}`);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'memes', card.meme.img + '.jpg')), card.meme.img);
+    for (const b of card.meme.boxes) assert.ok(b[4] && b.slice(0, 4).every((n) => n >= 0 && n <= 1), `${vibe} ${b[4]}`);
     assert.deepEqual(card.callouts.map(([label]) => label), ['Toxic trait', 'Roman Empire', 'Red flag', 'Most likely to']);
     assert.ok(card.aura && card.stat.length === 2);
   }

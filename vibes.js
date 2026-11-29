@@ -1,20 +1,21 @@
 (function (root) {
   'use strict';
 
-  // The four Vibes. Names and callouts are gender-neutral; the starter-pack items follow
-  // the shopping section the Visitor picks (menswear / womenswear / both). The starter pack is
-  // relatable objects with joke labels, not Shop products (those are in Cop or Drop).
+  // The four Vibes. Names, memes and callouts are gender-neutral; the shopping section the
+  // Visitor picks (menswear / womenswear / both) only filters Cop or Drop.
+  // Memes are 2026 formats (researched Nov 2026: Know Your Meme, Give Up Internet!); images in assets/memes/.
   // Each callout slot has two options so friends comparing cards don't all get the same lines.
   var VIBES = {
     y2k: {
       name: 'Y2K Chaos Agent',
       line: 'Low battery, high aura.',
       theme: { card: '#ff4fa3', ink: '#15101f' },
-      pack: {
-        menswear: [['🕶️', 'chrome shades, indoors'], ['📟', 'a pager "for the aesthetic"'], ['📸', 'a digicam from eBay'], ['💿', 'the 2007 playlist']],
-        womenswear: [['🦋', 'butterfly clips, unironically'], ['📸', 'a digicam from eBay'], ['💅', 'nails done, rent not'], ['💿', 'the 2007 playlist']],
-        both: [['🕶️', 'chrome shades, indoors'], ['🦋', 'butterfly clips, unironically'], ['📸', 'a digicam from eBay'], ['💿', 'the 2007 playlist']]
-      },
+      // Meme boxes: [x, y, w, h] as fractions of the meme panel, then text, style ('impact' = white
+      // outlined, 'plain' = black on white) and rotation in degrees. fit 'contain' = whole image with white bands.
+      memes: [
+        { img: 'black-cat-clapping', boxes: [[0.03, 0.03, 0.94, 0.24, 'me clapping for my own 47-photo dump', 'impact', 0]] },
+        { img: 'scientists-reveal-the-hi', fit: 'contain', boxes: [[0.03, 0.02, 0.94, 0.15, "what's in my 14,000 screenshots?", 'plain', 0], [0.03, 0.83, 0.94, 0.15, 'the same fit, 400 times', 'plain', 0]] }
+      ],
       callouts: {
         'Toxic trait': ['thinks 2% battery is plenty for a night out', 'takes 400 photos, posts zero'],
         'Roman Empire': ['that Snapchat streak you lost in 2019', 'the Bebo era you were too young for'],
@@ -27,11 +28,10 @@
       name: 'Certified Grunge Goblin',
       line: 'Your wardrobe has lore.',
       theme: { card: '#231d2b', ink: '#d7ff27' },
-      pack: {
-        menswear: [['🎧', 'wired headphones (no music)'], ['🥾', 'Docs that have seen things'], ['🧥', 'no coat in November'], ['🎸', 'knows 1 song on guitar']],
-        womenswear: [['🎧', 'wired headphones (no music)'], ['🖤', "yesterday's eyeliner"], ['🧥', 'no coat in November'], ['🥀', 'a dead rose. Symbolic.']],
-        both: [['🎧', 'wired headphones (no music)'], ['🥾', 'Docs that have seen things'], ['🧥', 'no coat in November'], ['🖤', "yesterday's eyeliner"]]
-      },
+      memes: [
+        { img: 'punch-the-monkey', boxes: [[0.03, 0.03, 0.94, 0.24, 'me and my one hoodie vs. this entire week', 'impact', 0]] },
+        { img: 'tony-stark-head-turn', boxes: [[0.03, 0.03, 0.94, 0.24, "when they say they love the band but can't name one song", 'impact', 0]] }
+      ],
       callouts: {
         'Toxic trait': ['says "I\'m not even hungry", then demolishes a 2am spice bag', 'replies to texts 3 business days later'],
         'Roman Empire': ["a gig at Whelan's you won't stop talking about", 'the band you liked before they got famous'],
@@ -44,11 +44,10 @@
       name: 'Old Money Cosplayer',
       line: 'Quiet flex, loud knitwear.',
       theme: { card: '#f4ecd8', ink: '#173528' },
-      pack: {
-        menswear: [['🎾', 'a racket, never used'], ['⌚', 'a watch "from grandad"'], ['⛵', 'talks about "the boat"'], ['🥂', '"just a little prosecco"']],
-        womenswear: [['🎾', 'a tennis skirt, never played'], ['🎀', 'a bow on everything'], ['🥂', '"just a little prosecco"'], ['🧣', 'a scarf "from Paris" (Penneys)']],
-        both: [['🎾', 'a racket, never used'], ['⛵', 'talks about "the boat"'], ['🥂', '"just a little prosecco"'], ['🧶', 'a jumper worn as a cape']]
-      },
+      memes: [
+        { img: 'gucci-morty', fit: 'contain', boxes: [[0.03, 0.02, 0.94, 0.15, '€12 in the bank', 'plain', 0], [0.03, 0.83, 0.94, 0.15, 'immeasurable aura', 'plain', 0]] },
+        { img: 'tony-stark-head-turn', boxes: [[0.03, 0.03, 0.94, 0.24, "when their 'heritage knit' is also from Penneys", 'impact', 0]] }
+      ],
       callouts: {
         'Toxic trait': ['calls a €5 oat latte "a little treat". Daily.', 'says "notions" about everyone else\'s notions'],
         'Roman Empire': ['the Shelbourne afternoon tea you went to once', 'a holiday in Kinsale three summers ago'],
@@ -61,11 +60,10 @@
       name: 'Streetwear Menace',
       line: 'The graphic tee has entered the chat.',
       theme: { card: '#ff7a1a', ink: '#15101f' },
-      pack: {
-        menswear: [['👟', 'kicks with 0 creases'], ['🧢', 'cap on, even indoors'], ['📱', 'resell app open 24/7'], ['💸', '€3 left after the drop']],
-        womenswear: [['👟', 'kicks with 0 creases'], ['🛍️', 'a tote "for the aesthetic"'], ['📱', 'resell app open 24/7'], ['💸', '€3 left after the drop']],
-        both: [['👟', 'kicks with 0 creases'], ['🧢', 'cap on, even indoors'], ['📱', 'resell app open 24/7'], ['💸', '€3 left after the drop']]
-      },
+      memes: [
+        { img: 'tony-stark-head-turn', boxes: [[0.03, 0.03, 0.94, 0.24, "when someone's wearing the same kicks as you", 'impact', 0]] },
+        { img: 'punch-the-monkey', boxes: [[0.03, 0.03, 0.94, 0.24, 'me protecting my new Jordans from the rain', 'impact', 0]] }
+      ],
       callouts: {
         'Toxic trait': ["won't walk in the rain if the kicks are new", 'checks resell prices before buying lunch'],
         'Roman Empire': ['the drop you missed by 4 seconds', 'the Air Forces you creased in 2021'],
@@ -98,17 +96,12 @@
     return out;
   }
 
-  // The 4 starter-pack items for this Vibe and section: [emoji, label].
-  function starterPack(vibe, section) {
-    return VIBES[vibe].pack[normalSection(section)].map(function (item) { return { emoji: item[0], label: item[1] }; });
-  }
-
   // Everything a card needs, picked once so the screen and the shared image match.
   function cardContent(products, vibe, section, random) {
     var v = VIBES[vibe];
     var callouts = Object.keys(v.callouts).map(function (label) { return [label, pick(v.callouts[label], random)]; });
     return { vibe: vibe, name: v.name, line: v.line, theme: v.theme, callouts: callouts,
-      aura: pick(AURA, random), stat: v.stat, pack: starterPack(vibe, section) };
+      aura: pick(AURA, random), stat: v.stat, meme: pick(v.memes, random) };
   }
 
   // Cop or Drop queue: own-Vibe pieces within budget, then cheapest own-Vibe "stretch" picks,
@@ -124,7 +117,7 @@
     return ownPicks.concat(fallback.slice(0, Math.max(0, 6 - ownPicks.length)));
   }
 
-  var Vibes = { VIBES: VIBES, SECTIONS: SECTIONS, cardContent: cardContent, starterPack: starterPack, fitsSection: fitsSection, makeQueue: makeQueue };
+  var Vibes = { VIBES: VIBES, SECTIONS: SECTIONS, cardContent: cardContent, fitsSection: fitsSection, makeQueue: makeQueue };
   root.Vibes = Vibes;
   if (typeof module !== 'undefined') module.exports = Vibes;
 }(typeof window !== 'undefined' ? window : globalThis));

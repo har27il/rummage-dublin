@@ -1,12 +1,10 @@
 (function (root) {
   'use strict';
 
-  // Draws a 1080×1920 (Instagram story) Vibe card: a "starter pack" of relatable items with
-  // joke labels, the Vibe name, four "this is so me" callouts and aura stats.
-  // Only text and emoji are drawn, so the canvas can always be exported for Share / Save.
+  // Draws a 1080×1920 (Instagram story) Vibe card: a captioned meme for the Vibe, the Vibe name,
+  // four "this is so me" callouts and aura stats.
   var W = 1080, H = 1920, PAD = 64;
   var INK = '#15101f';
-  var EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
   var DISPLAY = '"Archivo Black", Impact, sans-serif';
   var MONO = '"DM Mono", ui-monospace, monospace';
 
@@ -31,46 +29,77 @@
   }
 
 
-  function drawPack(ctx, card, x, y, w, h) {
-    // White meme panel with the classic "starter pack" title.
-    ctx.fillStyle = INK; ctx.fillRect(x + 16, y + 16, w, h);
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, h);
-    ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.strokeRect(x, y, w, h);
-
-    var title = (card.name + ' starter pack').toUpperCase();
-    var ts = fitSize(ctx, title, DISPLAY, w - 60, 52, 34);
-    ctx.font = ts + 'px ' + DISPLAY;
-    var tl = wrap(ctx, title, w - 60);
-    ctx.fillStyle = INK; ctx.textAlign = 'center';
-    tl.forEach(function (l, i) { ctx.fillText(l, x + w / 2, y + 30 + ts + i * ts * 1.05); });
-    ctx.textAlign = 'left';
-    var gy = y + 40 + tl.length * ts * 1.05 + 20;
-
-    // 2×2 grid of items, each slightly tilted like cut-outs.
-    var gap = 28, cw = (w - gap * 3) / 2, chh = (y + h - gy - gap) / 2 - gap / 2;
-    var imgH = chh - 74;
-    var tilts = [-2.5, 2, 1.5, -2];
-    card.pack.forEach(function (piece, i) {
-      var cx = x + gap + (i % 2) * (cw + gap);
-      var cy = gy + Math.floor(i / 2) * (chh + gap);
-      ctx.save();
-      ctx.translate(cx + cw / 2, cy + chh / 2);
-      ctx.rotate(tilts[i] * Math.PI / 180);
-      ctx.translate(-cw / 2, -chh / 2);
-      // Sticker tile: big emoji on paper, joke label underneath.
-      ctx.fillStyle = '#f6f1e7'; ctx.fillRect(0, 0, cw, imgH);
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = Math.round(imgH * 0.62) + 'px ' + EMOJI_FONT;
-      ctx.fillText(piece.emoji, cw / 2, imgH / 2 + 8);
-      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeRect(0, 0, cw, imgH);
-      ctx.fillStyle = INK; ctx.font = '500 27px ' + MONO;
-      wrap(ctx, piece.label, cw - 4).slice(0, 2).forEach(function (l, j) { ctx.fillText(l, 2, imgH + 34 + j * 32); });
-      ctx.restore();
+  function loadImage(src) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = src;
     });
   }
 
-  function draw(canvas, card, opts) {
+  // Biggest font size at which the text, wrapped, fits its box.
+  function fitCaption(ctx, text, bw, bh) {
+    for (var size = 90; size > 16; size -= 2) {
+      ctx.font = size + 'px ' + DISPLAY;
+      var lines = wrap(ctx, text, bw);
+      var widest = Math.max.apply(null, lines.map(function (l) { return ctx.measureText(l).width; }));
+      if (lines.length * size * 1.08 <= bh && widest <= bw) return size;
+    }
+    return 16;
+  }
+
+  function captionText(text, style) { return style === 'impact' ? String(text).toUpperCase() : String(text); }
+
+  // Draws one caption at a given size, centred in its box (optionally rotated).
+  function caption(ctx, text, bx, by, bw, bh, style, rot, size) {
+    text = captionText(text, style);
+    ctx.font = size + 'px ' + DISPLAY;
+    var lines = wrap(ctx, text, bw);
+    ctx.save();
+    ctx.translate(bx + bw / 2, by + bh / 2);
+    ctx.rotate((rot || 0) * Math.PI / 180);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    var top = -(lines.length - 1) * size * 1.08 / 2;
+    lines.forEach(function (l, i) {
+      var ly = top + i * size * 1.08;
+      if (style === 'impact') {
+        ctx.lineWidth = Math.max(4, size / 6); ctx.strokeStyle = '#000'; ctx.strokeText(l, 0, ly);
+        ctx.fillStyle = '#fff';
+      } else {
+        ctx.fillStyle = '#000';
+      }
+      ctx.fillText(l, 0, ly);
+    });
+    ctx.restore();
+  }
+
+  // The Vibe's meme: template cropped to fill the panel (like a meme post), or with fit 'contain'
+  // shown whole with white caption bands. Captions on top.
+  // Caption boxes are fractions of the panel; all captions in one meme share a font size.
+  function drawMeme(ctx, card, img, x, y, w, h) {
+    ctx.fillStyle = INK; ctx.fillRect(x + 16, y + 16, w, h);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, h);
+    var ix = x + 4, iy = y + 4, iw = w - 8, ih = h - 8;
+    if (img) {
+      if (card.meme.fit === 'contain') {
+        // Whole image centred, white bands above and below for the captions.
+        var cs = Math.min(iw / img.width, ih / img.height);
+        ctx.drawImage(img, ix + (iw - img.width * cs) / 2, iy + (ih - img.height * cs) / 2, img.width * cs, img.height * cs);
+      } else {
+        var s = Math.max(iw / img.width, ih / img.height);
+        var sw = iw / s, sh = ih / s;
+        ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, ix, iy, iw, ih);
+      }
+      var boxes = card.meme.boxes.map(function (b) { return [ix + b[0] * iw, iy + b[1] * ih, b[2] * iw, b[3] * ih, b[4], b[5], b[6]]; });
+      var size = Math.min.apply(null, boxes.map(function (b) { return fitCaption(ctx, captionText(b[4], b[5]), b[2], b[3]); }));
+      boxes.forEach(function (b) { caption(ctx, b[4], b[0], b[1], b[2], b[3], b[5], b[6], size); });
+    }
+    ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.strokeRect(x, y, w, h);
+  }
+
+  function draw(canvas, card, img, opts) {
     opts = opts || {};
     var t = card.theme;
     canvas.width = W; canvas.height = H;
@@ -85,9 +114,9 @@
     ctx.fillText('RUMMAGE DUBLIN™', PAD, 96);
     ctx.textAlign = 'right'; ctx.fillText('VIBE RECEIPT', W - PAD, 96); ctx.textAlign = 'left';
 
-    // Starter pack
+    // Meme
     var packY = 132, packH = 800;
-    drawPack(ctx, card, PAD, packY, W - PAD * 2 - 16, packH);
+    drawMeme(ctx, card, img, PAD, packY, W - PAD * 2 - 16, packH);
 
     // Vibe name
     var y = packY + packH + 130;
@@ -148,9 +177,13 @@
     ]).catch(function () {});
   }
 
-  // Loads the web fonts, then draws. Resolves with the canvas.
+  // Loads the web fonts and the meme template (same origin, so the canvas can still be
+  // exported), then draws. Resolves with the canvas.
   function render(canvas, card, opts) {
-    return fontsReady().then(function () { return draw(canvas, card, opts); });
+    var base = (opts && opts.assetBase) || 'assets/memes/';
+    return Promise.all([fontsReady(), loadImage(base + card.meme.img + '.jpg')]).then(function (r) {
+      return draw(canvas, card, r[1], opts);
+    });
   }
 
   root.VibeCard = { render: render, W: W, H: H };
