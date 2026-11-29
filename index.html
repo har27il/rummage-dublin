@@ -30,10 +30,9 @@
 
     <section id="result" class="screen hidden">
       <p class="eyebrow">YOUR OFFICIAL VIBE RECEIPT</p>
-      <div class="vibe-card" id="vibe-card">
-        <p>RUMMAGE DUBLIN™</p><strong id="vibe-title"></strong><span id="vibe-line"></span><em>100% second-hand certified</em>
-      </div>
-      <div class="button-row"><button class="secondary" id="download-button">Download</button><button class="primary small" id="share-button">Share</button></div>
+      <h2 class="visually-hidden" id="vibe-title"></h2>
+      <canvas id="vibe-canvas" class="vibe-canvas" width="1080" height="1920" role="img" aria-label="Your Vibe card"></canvas>
+      <div class="button-row"><button class="secondary" id="download-button">Save image</button><button class="primary small" id="share-button">Share</button></div>
       <button class="primary" id="cop-button">Cop or Drop <span>→</span></button>
     </section>
 
@@ -62,6 +61,8 @@
     </section>
   </main>
   <script src="adaptive.js"></script>
+  <script src="vibes.js"></script>
+  <script src="card.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

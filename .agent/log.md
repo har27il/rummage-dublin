@@ -16,3 +16,10 @@
 ## 2026-11-28 · branch claude/wizardly-ritchie-jh3flh → mvp
 - Fixed mobile headlines splitting mid-word ("RUMMAG / E", "COSPLAYE / R"). `overflow-wrap:anywhere` plus a fixed minimum font size let words break on phones under ~450px. The landing `h1` and the Vibe card title are now sized to their box (Vibe card via container query units), with `overflow-wrap:break-word` kept only as a fallback.
 - Verified: at widths 320–520px, the widest word ("RUMMAGE", "STREETWEAR") now fits its box (before: overflowed at every phone width). Screenshots on iPhone SE, iPhone 14 Pro and 1440px desktop look right. `node --test` passes 11/11.
+
+## 2026-11-29 · branch claude/wizardly-ritchie-jh3flh (not yet on mvp)
+- New shareable Vibe card: a 1080×1920 canvas with a "starter pack" of 4 real Shop pieces, "this is so me" callouts (toxic trait, Roman Empire, red flag, most likely to; 2 options each), a random aura score and a per-Vibe stat. Share sends the PNG itself (Web Share with files); Save image uses a download link, or the share sheet on iPhone. The PNG is prepared before the tap so Safari allows the share.
+- Added an optional, unsaved "Where do you rummage? Menswear / Womenswear / Both" step. Products are tagged menswear (2), womenswear (19) or unisex (15); the starter pack and Cop or Drop only use matching or unisex pieces. Renamed Y2K Chaos Angel to Y2K Chaos Agent.
+- Phones: screens use 100dvh, and quiz and result screens were tightened to fit without scrolling.
+- Verified: `node --test` passes 16/16 (5 new tests for section filtering, queue size, starter pack and callouts). All 12 Vibe × section cards render and export with 0 JS errors (Shopify images are CORS-enabled, so the canvas is not tainted). A full quiz run at 375×553, 390×664, 430×740 and 360×640 needs no scrolling on any screen; desktop at 1440×900 has no overflow.
+- Rejected: Openverse/Wikimedia CC0 photos (museum and news shots, not story-worthy) and Unsplash (search refuses automated requests).

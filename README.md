@@ -23,7 +23,8 @@ Gen Z buys secondhand, but often on apps like Vinted, while Dublin's independent
 | | |
 |---|---|
 | **Reactive quiz** | 5 questions per visit, drawn from a pool of Irish Gen Z questions ("Spice bag or chicken fillet roll?", "Tayto or King?", "Pick your Irish mammy phrase"). They get more unhinged as you go, with a roast after every answer. The budget question is always 2nd. |
-| **Vibe card** | One of 4 Vibes: Certified Grunge Goblin, Y2K Chaos Angel, Streetwear Menace, Old Money Cosplayer. Sized 9:16 for stories, with Download and Share buttons. |
+| **Where do you rummage?** | An optional first step: Menswear, Womenswear or Both. It decides which pieces show in the starter pack and in Cop or Drop. It is never saved. |
+| **Vibe card** | One of 4 gender-neutral Vibes: Certified Grunge Goblin, Y2K Chaos Agent, Streetwear Menace, Old Money Cosplayer. The card is a 1080×1920 story image: a "starter pack" of 4 real pieces from the Shops, plus "this is so me" callouts (toxic trait, Roman Empire, red flag, most likely to) and a random aura score. **Share** sends the image itself (Instagram stories, WhatsApp), and **Save image** saves it (on iPhone through the share sheet). |
 | **Cop or Drop** | Swipe through at least 6 real products of your Vibe within budget. If too few fit the budget, "Stretch pick 👀" items fill the gap. The order is shuffled on every visit. |
 | **Your picks** | Each pick opens the product on the Shop's own website. "Not feeling it? Keep it secondhand" links search Vinted and Depop. |
 | **Shops** | Address, hours, a map link and the website for each Shop. |
@@ -68,6 +69,8 @@ This covers the server (consent required, field validation, 5 KB body limit, hid
 |---|---|
 | `index.html`, `app.js`, `styles.css` | The quiz app |
 | `adaptive.js` | Question engine: picks the next question from your answers and writes the roast |
+| `vibes.js` | Vibe names, callouts, Menswear/Womenswear filtering, starter pack and the Cop or Drop queue |
+| `card.js` | Draws the shareable 1080×1920 Vibe card on a canvas |
 | `landing.html`, `landing.css` | Pitch landing page |
 | `pitch/deck.html` | Slide deck |
 | `server.js` | Tiny Node server (built-ins only): static files plus `POST /api/events` |

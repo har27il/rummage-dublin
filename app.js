@@ -1,4 +1,4 @@
-const state = { products: [], shops: [], answers: [], vibe: '', budget: Infinity, queue: [], current: 0, picks: [], consent: false };
+const state = { products: [], shops: [], answers: [], vibe: '', section: 'both', budget: Infinity, queue: [], current: 0, picks: [], consent: false, card: null, cardFile: null };
 const budgetQuestion = ["What's your budget? Are you cheap?", [["€20. I'm literally cheap 🧍", 'budget20'], ['€50. Mid-range menace', 'budget50'], ["Money isn't real. I have aura", 'budget∞']]];
 const questionPool = [
   ['Be honest. Are you unemployed?', [['Unemployed and thriving 💀', 'grunge'], ['Student. Broke. Delulu.', 'y2k'], ["I resell on Vinted, I'm basically a CEO", 'streetwear'], ['Employed. Quietly judging everyone', 'oldmoney']]],
@@ -17,7 +17,7 @@ const questionPool = [
 ];
 let currentQuestion = null;
 let answerLocked = false;
-const vibeCopy = { grunge: ['Certified Grunge Goblin', 'Your wardrobe has lore, texture and excellent headphones.'], y2k: ['Y2K Chaos Angel', 'Tiny bag. Huge energy. The flash is permanently on.'], oldmoney: ['Old Money Cosplayer', 'Quiet flex, loud knitwear, zero notes.'], streetwear: ['Streetwear Menace', 'The graphic tee has entered the chat.'] };
+const sectionStep = ['Where do you rummage?', [['Menswear 👔', 'menswear'], ['Womenswear 👗', 'womenswear'], ['Both. I rummage everywhere 🛍️', 'both']]];
 const $ = (id) => document.getElementById(id);
 function show(id) { document.querySelectorAll('.screen').forEach((section) => section.classList.add('hidden')); $(id).classList.remove('hidden'); if (id === 'picks') renderSecondhandLinks(); window.scrollTo(0, 0); }
 function sessionId() { let id = sessionStorage.getItem('rummage-session'); if (!id) { id = crypto.randomUUID(); sessionStorage.setItem('rummage-session', id); } return id; }
@@ -26,17 +26,46 @@ function shuffle(items) { const shuffled = [...items]; for (let index = shuffled
 function randomQuestions() { const shuffled = shuffle(questionPool).slice(0, 4); return [shuffled[0], budgetQuestion, ...shuffled.slice(1)]; }
 function renderQuestion() { currentQuestion = Adaptive.nextQuestion(state.history); if (!currentQuestion) return finishQuiz(); const [question, answers] = currentQuestion; $('question-count').textContent = `QUESTION ${state.history.length + 1} / 5`; $('question-text').textContent = question; $('progress-bar').style.width = `${(state.history.length / 5) * 100}%`; $('answers').replaceChildren(...answers.map(([label, vibe]) => { const button = document.createElement('button'); button.textContent = label; button.onclick = () => answerQuestion(label, vibe); return button; })); }
 function answerQuestion(answer, vibe) { if (answerLocked || !currentQuestion) return; answerLocked = true; state.consent = $('consent').checked; state.answers.push(vibe); state.history.push({ question: currentQuestion[0], value: vibe }); saveEvent({ type: 'quiz_answer', answer }); const toast = document.createElement('div'); toast.className = 'roast-toast'; toast.textContent = Adaptive.roast(answer, vibe, state.history); document.body.append(toast); setTimeout(() => { toast.remove(); answerLocked = false; renderQuestion(); }, 1200); }
-function finishQuiz() { const scores = { grunge: 0, y2k: 0, oldmoney: 0, streetwear: 0 }; state.answers.forEach((vibe) => { if (scores[vibe] !== undefined) scores[vibe] += 1; }); const highScore = Math.max(...Object.values(scores)); const tiedVibes = Object.keys(scores).filter((vibe) => scores[vibe] === highScore); state.vibe = tiedVibes[Math.floor(Math.random() * tiedVibes.length)]; state.budget = state.answers.includes('budget20') ? 20 : state.answers.includes('budget50') ? 50 : Infinity; const [title, line] = vibeCopy[state.vibe]; $('vibe-title').textContent = title; $('vibe-line').textContent = line; saveEvent({ type: 'vibe', vibe: state.vibe }); show('result'); }
-function makeQueue() { const ownAffordable = shuffle(state.products.filter((product) => product.vibe === state.vibe && product.price <= state.budget)); const ownStretch = state.products.filter((product) => product.vibe === state.vibe && product.price > state.budget).sort((a, b) => a.price - b.price).map((product) => ({ ...product, stretch: true })); const ownPicks = [...ownAffordable, ...ownStretch.slice(0, Math.max(0, 6 - ownAffordable.length))]; const fallback = shuffle(state.products.filter((product) => product.vibe !== state.vibe && product.price <= state.budget)); state.queue = [...ownPicks, ...fallback.slice(0, Math.max(0, 6 - ownPicks.length))]; state.current = 0; }
+function finishQuiz() { const scores = { grunge: 0, y2k: 0, oldmoney: 0, streetwear: 0 }; state.answers.forEach((vibe) => { if (scores[vibe] !== undefined) scores[vibe] += 1; }); const highScore = Math.max(...Object.values(scores)); const tiedVibes = Object.keys(scores).filter((vibe) => scores[vibe] === highScore); state.vibe = tiedVibes[Math.floor(Math.random() * tiedVibes.length)]; state.budget = state.answers.includes('budget20') ? 20 : state.answers.includes('budget50') ? 50 : Infinity; saveEvent({ type: 'vibe', vibe: state.vibe }); show('result'); renderCard(); }
+function makeQueue() { state.queue = Vibes.makeQueue(state.products, state.vibe, state.budget, state.section); state.current = 0; }
 function responsiveImage(url) { return { src: url.replace(/width=\d+$/, 'width=1200'), srcset: `${url.replace(/width=\d+$/, 'width=600')} 600w, ${url.replace(/width=\d+$/, 'width=1200')} 1200w, ${url.replace(/width=\d+$/, 'width=1800')} 1800w` }; }
 function renderProduct() { const product = state.queue[state.current]; if (!product) return renderPicks(); const shop = state.shops.find((item) => item.id === product.shopId); const image = responsiveImage(product.image); $('swipe-note').textContent = `${state.current + 1} / ${state.queue.length} · ${state.budget === Infinity ? 'no budget cap' : `under €${state.budget}`}`; $('product-card').innerHTML = `<img src="${image.src}" srcset="${image.srcset}" sizes="(max-width: 540px) 100vw, 540px" loading="lazy" decoding="async" alt="${product.title}"><div class="product-info"><p class="eyebrow">${shop?.name || 'Dublin Shop'}</p>${product.stretch ? '<small>Stretch pick</small>' : ''}<h3>${product.title}</h3><span class="price">€${product.price}</span></div>`; }
 function swipe(cop) { const product = state.queue[state.current]; if (!product) return; if (cop) state.picks.push(product); saveEvent({ type: 'swipe', productId: product.id, decision: cop ? 'cop' : 'drop' }); state.current += 1; renderProduct(); }
 function renderPicks() { const picks = state.picks.length ? state.picks : state.queue.slice(0, 2); $('picks-grid').replaceChildren(...picks.map((product) => { const shop = state.shops.find((item) => item.id === product.shopId); const image = responsiveImage(product.image); const link = document.createElement('a'); link.className = 'pick'; link.href = product.url; link.target = '_blank'; link.rel = 'noopener'; link.innerHTML = `<img src="${image.src}" srcset="${image.srcset}" sizes="(max-width: 540px) 50vw, 270px" loading="lazy" decoding="async" alt="${product.title}"><div><h3>${product.title}</h3><p>€${product.price}</p><p>${shop?.name || 'Dublin Shop'}</p></div>`; link.addEventListener('click', () => saveEvent({ type: 'click', productId: product.id })); return link; })); show('picks'); }
 function renderShops() { $('shops-list').replaceChildren(...state.shops.map((shop) => { const card = document.createElement('article'); card.className = 'shop'; card.innerHTML = `<h3>${shop.name}</h3><p>${shop.address}<br>${shop.hours}</p><div class="shop-links"><a href="${shop.mapUrl}" target="_blank" rel="noopener">Map ↗</a>${shop.instagram ? `<a href="${shop.instagram}" target="_blank" rel="noopener">Instagram ↗</a>` : ''}<a href="${shop.website}" target="_blank" rel="noopener">Website ↗</a></div>`; return card; })); show('shops'); }
-function downloadCard() { const canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1920; const ctx = canvas.getContext('2d'); ctx.fillStyle = '#d7ff27'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#15101f'; ctx.font = '42px monospace'; ctx.fillText('RUMMAGE DUBLIN™', 80, 115); ctx.font = 'bold 122px Arial'; const words = $('vibe-title').textContent.toUpperCase().split(' '); words.forEach((word, i) => ctx.fillText(word, 80, 580 + i * 140)); ctx.font = '48px monospace'; ctx.fillText('100% SECOND-HAND CERTIFIED', 80, 1770); const link = document.createElement('a'); link.download = 'my-rummage-dublin-vibe.png'; link.href = canvas.toDataURL('image/png'); link.click(); }
-async function shareCard() { const text = `I got ${$('vibe-title').textContent} on Rummage Dublin.`; if (navigator.share) { try { await navigator.share({ title: 'My Rummage Dublin vibe', text }); } catch {} } else { await navigator.clipboard?.writeText(text); $('share-button').textContent = 'Copied!'; } }
+// Section step: not counted in the 5 questions and never saved; it only picks products and the card's pieces.
+function renderSectionStep() { const [question, answers] = sectionStep; $('question-count').textContent = 'BEFORE WE START'; $('question-text').textContent = question; $('progress-bar').style.width = '0%'; $('answers').replaceChildren(...answers.map(([label, section]) => { const button = document.createElement('button'); button.textContent = label; button.onclick = () => { state.section = section; renderQuestion(); }; return button; })); }
+function shareUrl() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
+function renderCard() {
+  const card = Vibes.cardContent(state.products, state.vibe, state.section);
+  card.pack.forEach((piece) => { if (piece.product) piece.shopName = state.shops.find((shop) => shop.id === piece.product.shopId)?.name; });
+  state.card = card; state.cardFile = null;
+  $('vibe-title').textContent = card.name;
+  $('vibe-canvas').setAttribute('aria-label', `${card.name}: ${card.callouts.map(([label, text]) => `${label}: ${text}`).join('. ')}`);
+  ['download-button', 'share-button'].forEach((id) => { $(id).disabled = true; });
+  // Draw, then prepare the PNG ahead of time so Share runs straight from the tap (Safari needs that).
+  VibeCard.render($('vibe-canvas'), card, { url: shareUrl().replace(/^https?:\/\//, '') }).then((canvas) => {
+    canvas.toBlob((blob) => { if (state.card !== card || !blob) return; state.cardFile = new File([blob], 'my-rummage-dublin-vibe.png', { type: 'image/png' }); ['download-button', 'share-button'].forEach((id) => { $(id).disabled = false; }); }, 'image/png');
+  });
+}
+function isIOS() { return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function canShareFile() { return !!(state.cardFile && navigator.canShare && navigator.canShare({ files: [state.cardFile] })); }
+function downloadCard() {
+  if (!state.cardFile) return;
+  // iPhone Safari ignores download links; its share sheet has "Save Image" instead.
+  if (isIOS() && canShareFile()) { navigator.share({ files: [state.cardFile] }).catch(() => {}); return; }
+  const url = URL.createObjectURL(state.cardFile); const link = document.createElement('a'); link.href = url; link.download = state.cardFile.name; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+async function shareCard() {
+  const text = `I'm a ${state.card?.name || 'menace'} apparently 💀 Find your Vibe: ${shareUrl()}`;
+  try {
+    if (canShareFile()) await navigator.share({ files: [state.cardFile], text });
+    else if (navigator.share) await navigator.share({ title: 'My Rummage Dublin Vibe', text });
+    else { await navigator.clipboard?.writeText(text); $('share-button').textContent = 'Copied!'; }
+  } catch {}
+}
 let dragStart = 0; $('product-card').addEventListener('pointerdown', (event) => { dragStart = event.clientX; $('product-card').setPointerCapture(event.pointerId); }); $('product-card').addEventListener('pointerup', (event) => { const delta = event.clientX - dragStart; if (Math.abs(delta) > 55) swipe(delta > 0); });
-$('start-button').onclick = () => { state.answers = []; state.history = []; answerLocked = false; show('quiz'); renderQuestion(); };
+$('start-button').onclick = () => { state.answers = []; state.history = []; state.section = 'both'; answerLocked = false; show('quiz'); renderSectionStep(); };
 $('download-button').onclick = downloadCard; $('share-button').onclick = shareCard; $('cop-button').onclick = () => { makeQueue(); show('swipe'); renderProduct(); }; $('drop-button').onclick = () => swipe(false); $('cop-now-button').onclick = () => swipe(true); $('finish-button').onclick = renderPicks; $('shops-button').onclick = renderShops; $('again-button').onclick = () => show('landing');
 Promise.all([fetch('data/products.json').then((response) => response.json()), fetch('data/shops.json').then((response) => response.json())]).then(([products, shops]) => { state.products = products; state.shops = shops; }).catch(() => { $('start-button').disabled = true; $('start-button').textContent = 'Data is taking a sec'; });
 

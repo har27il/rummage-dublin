@@ -18,8 +18,6 @@ main, .screen { width:100%; max-width:100%; }
 h1, h2, h3, strong { overflow-wrap:break-word; }
 /* Sized so the longest word ("RUMMAGE" ≈ 5.5em, "STREETWEAR" ≈ 7.2em) fits its box whole. */
 h1 { font-size:min(82px, calc((100vw - 40px) / 5.7)); }
-.vibe-card { container-type:inline-size; }
-.vibe-card strong { font-size:min(68px, calc(100cqi / 7.5)); }
 h2 { font-size:clamp(34px,11vw,42px); }
 .button-row, .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .button-row button, .pick { min-width:0; }
@@ -37,7 +35,6 @@ h2 { font-size:clamp(34px,11vw,42px); }
   .answer-list button { min-height:118px; padding:22px; border:3px solid var(--ink); box-shadow:6px 6px 0 var(--pink); background:var(--paper); color:var(--ink); font-size:17px; font-weight:bold; line-height:1.35; transition:transform .15s,box-shadow .15s; }
   .answer-list button:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--lime); }
   #result { gap:10px; }
-  #result .vibe-card { align-self:center; width:auto; height:62vh; max-height:62vh; }
   #swipe { gap:8px; }
   #swipe h2 { font-size:40px; }
   #swipe .product-card img { height:min(48vh,350px); max-height:48vh; aspect-ratio:auto; object-fit:cover; }
@@ -50,4 +47,22 @@ h2 { font-size:clamp(34px,11vw,42px); }
   .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
   .shops-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .shop { min-width:0; }
+}
+
+/* Fit each screen to what the phone actually shows (Safari's toolbars make 100vh too tall). */
+.screen { min-height:100vh; min-height:100dvh; }
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+#quiz { gap:14px; padding-top:18px; padding-bottom:20px; }
+#quiz h2 { font-size:clamp(28px, 8.6vw, 40px); }
+#quiz .answer-list { gap:10px; }
+#quiz .answer-list button { padding:12px 14px; font-size:14px; line-height:1.3; }
+/* The Vibe card is a canvas (the same picture Share sends). Fit it between the title and the buttons. */
+#result { gap:12px; padding-top:16px; padding-bottom:18px; }
+.vibe-canvas { display:block; align-self:center; height:min(calc(100vh - 206px), calc((100vw - 40px) * 16 / 9), 900px); height:min(calc(100dvh - 206px), calc((100vw - 40px) * 16 / 9), 900px); width:auto; aspect-ratio:9 / 16; border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); }
+#result .primary { margin-top:0; }
+button:disabled { opacity:.55; cursor:progress; }
+@media (min-width:700px) {
+  #quiz h2 { font-size:clamp(42px,4vw,58px); }
+  #quiz .answer-list button { padding:22px; font-size:17px; }
+  .vibe-canvas { height:min(calc(100vh - 190px), 760px); }
 }
