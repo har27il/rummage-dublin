@@ -49,8 +49,9 @@ h2 { font-size:clamp(34px,11vw,42px); }
   .shop { min-width:0; }
 }
 
-/* Fit each screen to what the phone actually shows (Safari's toolbars make 100vh too tall). */
-.screen { min-height:100vh; min-height:100dvh; }
+/* Fit each screen to what the phone actually shows. Safari's toolbars make 100vh too tall, and
+   old phones lack dvh, so app.js measures the visible height into --app-h (works everywhere). */
+.screen { min-height:100vh; min-height:var(--app-h); }
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 #quiz { gap:14px; padding-top:18px; padding-bottom:20px; }
 #quiz h2 { font-size:clamp(28px, 8.6vw, 40px); }
@@ -58,19 +59,19 @@ h2 { font-size:clamp(34px,11vw,42px); }
 #quiz .answer-list button { padding:12px 14px; font-size:14px; line-height:1.3; }
 /* The Vibe card is a canvas (the same picture Share sends). Fit it between the title and the buttons. */
 #result { gap:12px; padding-top:16px; padding-bottom:18px; }
-.vibe-canvas { display:block; align-self:center; height:min(calc(100vh - 206px), calc((100vw - 40px) * 16 / 9), 900px); height:min(calc(100dvh - 206px), calc((100vw - 40px) * 16 / 9), 900px); width:auto; aspect-ratio:9 / 16; border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); }
+.vibe-canvas { display:block; align-self:center; height:min(calc(100vh - 220px), calc((100vw - 40px) * 16 / 9), 900px); height:min(calc(var(--app-h) - 220px), calc((100vw - 40px) * 16 / 9), 900px); width:auto; aspect-ratio:9 / 16; border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); }
 #result .primary { margin-top:0; }
 button:disabled { opacity:.55; cursor:progress; }
 @media (min-width:700px) {
   #quiz h2 { font-size:clamp(42px,4vw,58px); }
   #quiz .answer-list button { padding:22px; font-size:17px; }
-  .vibe-canvas { height:min(calc(100vh - 190px), 760px); }
+  .vibe-canvas { height:min(calc(100vh - 190px), 760px); height:min(calc(var(--app-h) - 190px), 760px); }
 }
 
 /* Phones: Cop or Drop fits one screen. The photo takes whatever height is left after the
    title, product details and the COP / DROP buttons, so the buttons never need a scroll. */
 @media (max-width:699px) {
-  #swipe { height:100vh; height:100dvh; min-height:0; overflow:hidden; gap:8px; padding-top:14px; padding-bottom:10px; }
+  #swipe { height:100vh; height:var(--app-h); min-height:0; overflow:hidden; gap:8px; padding-top:14px; padding-bottom:10px; }
   #swipe h2 { font-size:clamp(26px, 8vw, 34px); }
   #swipe .product-card { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
   #swipe .product-card img { flex:1 1 0; min-height:0; height:auto; aspect-ratio:auto; object-fit:cover; }
@@ -85,4 +86,35 @@ button:disabled { opacity:.55; cursor:progress; }
 @media (max-width:699px) and (max-height:600px) {
   #picks { gap:12px; padding-bottom:20px; }
   #picks .pick img { aspect-ratio:1 / 1; }
+}
+
+/* Phones: compact Shops list so all three Shops fit. */
+@media (max-width:699px) {
+  #shops { gap:10px; padding-top:16px; padding-bottom:16px; }
+  #shops h2 { font-size:clamp(26px, 8vw, 34px); }
+  #shops .shops-list { gap:10px; }
+  #shops .shop { padding:10px 12px; box-shadow:4px 4px 0 var(--ink); }
+  #shops .shop h3 { font-size:18px; margin:0 0 4px; }
+  #shops .shop p { font-size:11px; line-height:1.35; margin:0 0 6px; }
+  #shops .text-button { padding:4px 0; }
+  .button-row button { font-size:14px; padding:12px 8px; }
+}
+/* Short phones (old iPhone SE, small Androids, Fold): tighter quiz, picks and Shops. */
+@media (max-width:699px) and (max-height:640px) {
+  #quiz { gap:10px; padding-top:12px; padding-bottom:12px; }
+  #quiz h2 { font-size:clamp(22px, 7.4vw, 30px); }
+  #quiz .answer-list { gap:8px; }
+  #quiz .answer-list button { padding:8px 12px; font-size:13px; line-height:1.25; }
+  #quiz .consent { font-size:10px; }
+  #result { gap:10px; padding-top:12px; padding-bottom:12px; }
+  #result .primary, #result .secondary { padding:11px 14px; }
+  #picks { gap:10px; padding-top:14px; padding-bottom:14px; }
+  #picks h2 { font-size:clamp(26px, 8vw, 34px); }
+  #picks .pick img { aspect-ratio:4 / 3; }
+  #picks .pick div { padding:6px 8px; }
+  #picks .pick h3 { font-size:12px; margin:0 0 4px; }
+  #picks .secondhand-links { padding:6px 8px; }
+  #picks .primary { padding:12px 16px; }
+  #shops h2 { font-size:26px; }
+  #shops .shop p { font-size:10px; }
 }

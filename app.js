@@ -64,6 +64,9 @@ async function shareCard() {
   } catch {}
 }
 let dragStart = 0; $('product-card').addEventListener('pointerdown', (event) => { dragStart = event.clientX; $('product-card').setPointerCapture(event.pointerId); }); $('product-card').addEventListener('pointerup', (event) => { const delta = event.clientX - dragStart; if (Math.abs(delta) > 55) swipe(delta > 0); });
+// Real visible height (Safari toolbars included), for every browser: old phones lack CSS dvh.
+function setAppHeight() { document.documentElement.style.setProperty('--app-h', `${window.innerHeight}px`); }
+setAppHeight(); window.addEventListener('resize', setAppHeight); window.addEventListener('orientationchange', setAppHeight);
 $('start-button').onclick = () => { state.answers = []; state.history = []; state.section = 'both'; answerLocked = false; show('quiz'); renderSectionStep(); };
 $('download-button').onclick = downloadCard; $('share-button').onclick = shareCard; $('cop-button').onclick = () => { makeQueue(); show('swipe'); renderProduct(); }; $('drop-button').onclick = () => swipe(false); $('cop-now-button').onclick = () => swipe(true); $('finish-button').onclick = renderPicks; $('shops-button').onclick = renderShops; $('again-button').onclick = () => show('landing');
 Promise.all([fetch('data/products.json').then((response) => response.json()), fetch('data/shops.json').then((response) => response.json())]).then(([products, shops]) => { state.products = products; state.shops = shops; }).catch(() => { $('start-button').disabled = true; $('start-button').textContent = 'Data is taking a sec'; });
