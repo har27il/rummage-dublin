@@ -38,7 +38,7 @@ h2 { font-size:clamp(34px,11vw,42px); }
   #swipe { gap:8px; }
   #swipe h2 { font-size:40px; }
   #swipe .product-card img { height:min(48vh,350px); max-height:48vh; aspect-ratio:auto; object-fit:cover; }
-  #picks { gap:12px; }
+  #picks { gap:12px; padding-bottom:20px; }
   #picks .pick img { height:min(28vh,170px); max-height:28vh; aspect-ratio:auto; object-fit:cover; }
   #picks .secondhand-links { padding:8px 10px; }
   #shops { gap:14px; }
@@ -65,4 +65,24 @@ button:disabled { opacity:.55; cursor:progress; }
   #quiz h2 { font-size:clamp(42px,4vw,58px); }
   #quiz .answer-list button { padding:22px; font-size:17px; }
   .vibe-canvas { height:min(calc(100vh - 190px), 760px); }
+}
+
+/* Phones: Cop or Drop fits one screen. The photo takes whatever height is left after the
+   title, product details and the COP / DROP buttons, so the buttons never need a scroll. */
+@media (max-width:699px) {
+  #swipe { height:100vh; height:100dvh; min-height:0; overflow:hidden; gap:8px; padding-top:14px; padding-bottom:10px; }
+  #swipe h2 { font-size:clamp(26px, 8vw, 34px); }
+  #swipe .product-card { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+  #swipe .product-card img { flex:1 1 0; min-height:0; height:auto; aspect-ratio:auto; object-fit:cover; }
+  #swipe .product-info { flex:none; padding:10px 14px; gap:4px; }
+  #swipe .product-info h3 { font-size:17px; }
+  #swipe .price { font-size:18px; }
+  #swipe .swipe-actions { flex:none; }
+  #swipe .swipe-actions button { width:64px; height:64px; font-size:24px; }
+  #swipe .text-button { flex:none; padding:2px 0; }
+}
+/* Short phones: square pick photos so "Your picks" fits too. */
+@media (max-width:699px) and (max-height:600px) {
+  #picks { gap:12px; padding-bottom:20px; }
+  #picks .pick img { aspect-ratio:1 / 1; }
 }
