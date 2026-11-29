@@ -31,10 +31,11 @@ test('every meme is complete (and its picture exists), plus 4 callouts', () => {
   for (const vibe of vibes) for (const section of Vibes.SECTIONS) {
     const card = Vibes.cardContent(products, vibe, section);
     const m = card.meme;
-    assert.ok(['gta', 'buggin', 'image'].includes(m.kind), `${vibe} ${m.kind}`);
+    assert.ok(['gta', 'chic', 'image'].includes(m.kind), `${vibe} ${m.kind}`);
     if (m.kind === 'image') assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'memes', m.img + '.jpg')), m.img);
     if (m.kind === 'gta') assert.ok(m.title && m.reward && m.desc);
-    if (m.kind !== 'gta') assert.ok(m.top);
+    if (m.kind === 'image') assert.ok(m.top);
+    if (m.kind === 'chic') assert.ok(m.text && m.stamp);
     assert.deepEqual(card.callouts.map(([label]) => label), ['Toxic trait', 'Roman Empire', 'Red flag', 'Most likely to']);
     assert.ok(card.aura && card.stat.length === 2);
   }
@@ -48,7 +49,7 @@ test('all 8 memes are complete', () => {
     for (const m of Vibes.VIBES[vibe].memes) {
       if (m.kind === 'image') assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'memes', m.img + '.jpg')), m.img);
       else if (m.kind === 'gta') assert.ok(m.title && m.reward && m.desc, vibe);
-      else assert.equal(m.kind, 'buggin');
+      else { assert.equal(m.kind, 'chic'); assert.ok(m.text && m.stamp); }
     }
   }
 });

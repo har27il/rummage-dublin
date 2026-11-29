@@ -103,22 +103,37 @@
     descLines.forEach(function (l, i) { ctx.fillText(l, bx + pad, ty + i * 52); });
   }
 
-  // "Baby you buggin'": caption band, then the stacked black lyric boxes.
-  function buggin(ctx, m, x, y, w, h) {
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, h);
-    var th = band(ctx, m.top, x, y, w, 220);
-    var lines = ['Baby, you bugging', 'bugging', 'bugging', 'bu-bu-bugging'];
-    var size = 70, gap = 26, rowH = size + 40;
-    var total = lines.length * rowH + (lines.length - 1) * gap;
-    var ly = y + th + (h - th - total) / 2;
-    ctx.font = size + 'px ' + MONO;
-    lines.forEach(function (l, i) {
-      var tw = ctx.measureText(l).width;
-      ctx.fillStyle = '#000'; ctx.fillRect(x + 60, ly, tw + 44, rowH);
-      ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(l, x + 82, ly + rowH / 2 + 4);
-      ctx.textBaseline = 'alphabetic';
-      ly += rowH + gap;
+  // "Kinda chic": big pastel text on a Y2K flash-photo backdrop with an orange digicam date stamp.
+  function chic(ctx, m, x, y, w, h) {
+    var g = ctx.createLinearGradient(x, y, x + w, y + h);
+    g.addColorStop(0, '#ffb3dd'); g.addColorStop(0.5, '#c9b8ff'); g.addColorStop(1, '#8fe3ff');
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    // flash glare
+    var r = ctx.createRadialGradient(x + w * 0.72, y + h * 0.28, 10, x + w * 0.72, y + h * 0.28, w * 0.55);
+    r.addColorStop(0, 'rgba(255,255,255,.95)'); r.addColorStop(0.25, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = r; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    [[0.1, 0.12, 70], [0.88, 0.62, 54], [0.16, 0.8, 46], [0.55, 0.08, 40], [0.9, 0.9, 64]].forEach(function (p) {
+      ctx.font = p[2] + 'px ' + DISPLAY; ctx.fillText('✦', x + p[0] * w, y + p[1] * h);
     });
+    // the text, as the trend posts it: big, centred, pastel with a soft shadow
+    var text = m.text.toUpperCase(), size = 96, lines;
+    for (; size > 40; size -= 2) {
+      ctx.font = size + 'px ' + DISPLAY; lines = wrap(ctx, text, w - 120);
+      if (lines.length * size * 1.05 <= h - 200) break;
+    }
+    var top = y + h / 2 - (lines.length - 1) * size * 1.05 / 2;
+    ctx.font = size + 'px ' + DISPLAY;
+    lines.forEach(function (l, i) {
+      ctx.fillStyle = 'rgba(60,20,90,.35)'; ctx.fillText(l, x + w / 2 + 5, top + i * size * 1.05 + 6);
+      ctx.fillStyle = '#ffffff'; ctx.fillText(l, x + w / 2, top + i * size * 1.05);
+    });
+    // digicam date stamp
+    ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '500 54px ' + MONO; ctx.fillStyle = '#ff8a1e';
+    ctx.shadowColor = 'rgba(255,120,0,.8)'; ctx.shadowBlur = 12;
+    ctx.fillText(m.stamp, x + w - 40, y + h - 40);
+    ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; ctx.textAlign = 'left';
   }
 
   // The Vibe's meme, inside the framed panel.
@@ -128,7 +143,7 @@
     var ix = x + 4, iy = y + 4, iw = w - 8, ih = h - 8;
     ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
     if (m.kind === 'gta') gta(ctx, m, ix, iy, iw, ih);
-    else if (m.kind === 'buggin') buggin(ctx, m, ix, iy, iw, ih);
+    else if (m.kind === 'chic') chic(ctx, m, ix, iy, iw, ih);
     else {
       var th = m.top ? band(ctx, m.top, ix, iy, iw, 230, true) : 0;
       var bh = m.bottom ? band(ctx, m.bottom, ix, iy, iw, 170, true) : 0;

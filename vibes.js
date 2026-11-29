@@ -10,12 +10,12 @@
       name: 'Y2K Chaos Agent',
       line: 'Low battery, high aura.',
       theme: { card: '#ff4fa3', ink: '#15101f' },
-      // Memes (Nov 2026 formats). kind 'gta': a "Lucia will appreciate this" GTA 6 mission pop-up;
-      // 'buggin': the "Baby you buggin'" text stack; 'image': a picture from assets/memes/ with the
+      // Memes (2026 formats). kind 'gta': a "Lucia will appreciate this" GTA 6 mission pop-up;
+      // 'chic': the "Kinda chic" text trend on a Y2K digicam shot; 'image': a picture from assets/memes/ with the
       // caption in white bands above/below (never over faces). fit 'contain' shows the whole picture.
       memes: [
         { kind: 'gta', title: 'CHARGE YOUR PHONE', reward: 'Your camera roll will appreciate this', desc: 'Take 400 photos of the same fit on 2% battery' },
-        { kind: 'buggin', top: 'me when my mate posts the photo where I blinked:' }
+        { kind: 'chic', text: 'kinda chic to buy a 2005 digicam off DoneDeal just for the flash', stamp: "'03 11 29" }
       ],
       callouts: {
         'Toxic trait': ['thinks 2% battery is plenty for a night out', 'takes 400 photos, posts zero'],

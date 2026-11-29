@@ -6,7 +6,7 @@ late November 2026 (Know Your Meme's October and November 2026 Meme of the Month
 are the cover images of each meme's Know Your Meme entry, resized or cropped.
 
 Two of the card's memes need no picture and are drawn by `card.js`: the "Lucia Will Appreciate
-This" GTA 6 mission pop-up (Nov 2026) and the "Baby You Buggin'" lyric stack (Oct 2026).
+This" GTA 6 mission pop-up (Nov 2026) and the "Kinda Chic" text trend (2026) on a Y2K digicam shot.
 
 | File | Meme (when it trended) | Used for |
 |---|---|---|
