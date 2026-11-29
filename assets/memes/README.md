@@ -1,18 +1,18 @@
-# Meme templates
+# Meme images
 
-2026 meme formats used on the shareable Vibe card, picked from research in November 2026
-(Know Your Meme's Meme of the Month polls, Give Up Internet!'s 2026 ranking). Images are the
-cover images of each meme's Know Your Meme entry, resized to 1000×563 and saved here so the
-card's canvas stays same-origin (and can be exported for Share / Save image).
-The captions are drawn by `card.js`; the boxes and text are in `vibes.js`.
+Pictures for the memes on the shareable Vibe card, saved here so the card's canvas stays
+same-origin (and can be exported for Share / Save image). The memes were picked from research in
+late November 2026 (Know Your Meme's October and November 2026 Meme of the Month polls). Images
+are the cover images of each meme's Know Your Meme entry, resized or cropped.
 
-| File | Meme (year it trended) | Used for |
+Two of the card's memes need no picture and are drawn by `card.js`: the "Lucia Will Appreciate
+This" GTA 6 mission pop-up (Nov 2026) and the "Baby You Buggin'" lyric stack (Oct 2026).
+
+| File | Meme (when it trended) | Used for |
 |---|---|---|
-| black-cat-clapping.jpg | Black Cat Clapping (Oct 2026) | Y2K Chaos Agent |
-| scientists-reveal-the-hi.jpg | Scientists Reveal the Hi (Oct 2026) | Y2K Chaos Agent |
-| punch-the-monkey.jpg | Punch the Monkey (Feb 2026) | Grunge Goblin, Streetwear Menace |
-| tony-stark-head-turn.jpg | Tony Stark Head Turn (Sep–Oct 2026) | Grunge Goblin, Old Money Cosplayer, Streetwear Menace |
+| in-this-town.jpg | Huss Huss Huss / In This Town Everybody Goes Out Partying Except Me (Nov 2026) | Certified Grunge Goblin |
 | gucci-morty.jpg | Gucci Morty (Aug 2026) | Old Money Cosplayer |
+| not-me-nan.jpg | You're Blatantly Just Not Me Nan (Aug–Sep 2026); left third of the KYM cover | Streetwear Menace |
 
-These are third-party images. Memes are widely reused, but the underlying photos and art are
-still owned by others; swap or remove any template if a rights holder asks.
+These are third-party images. Memes are widely reused, but the underlying pictures are still
+owned by others; swap or remove any of them if a rights holder asks.

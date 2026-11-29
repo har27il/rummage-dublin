@@ -38,64 +38,105 @@
     });
   }
 
-  // Biggest font size at which the text, wrapped, fits its box.
-  function fitCaption(ctx, text, bw, bh) {
-    for (var size = 90; size > 16; size -= 2) {
+  // A white caption band (modern meme layout): black text, sized to fit. Returns its height.
+  function band(ctx, text, x, y, w, maxH, measureOnly) {
+    var size = 58, lines;
+    for (; size > 24; size -= 2) {
       ctx.font = size + 'px ' + DISPLAY;
-      var lines = wrap(ctx, text, bw);
-      var widest = Math.max.apply(null, lines.map(function (l) { return ctx.measureText(l).width; }));
-      if (lines.length * size * 1.08 <= bh && widest <= bw) return size;
+      lines = wrap(ctx, text, w - 48);
+      if (lines.length <= 3 && lines.length * size * 1.12 + 40 <= maxH) break;
     }
-    return 16;
+    var bh = lines.length * size * 1.12 + 40;
+    if (!measureOnly) {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, bh);
+      ctx.fillStyle = '#000'; ctx.font = size + 'px ' + DISPLAY; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      lines.forEach(function (l, i) { ctx.fillText(l, x + 24, y + 20 + i * size * 1.12); });
+      ctx.textBaseline = 'alphabetic';
+    }
+    return bh;
   }
 
-  function captionText(text, style) { return style === 'impact' ? String(text).toUpperCase() : String(text); }
-
-  // Draws one caption at a given size, centred in its box (optionally rotated).
-  function caption(ctx, text, bx, by, bw, bh, style, rot, size) {
-    text = captionText(text, style);
-    ctx.font = size + 'px ' + DISPLAY;
-    var lines = wrap(ctx, text, bw);
-    ctx.save();
-    ctx.translate(bx + bw / 2, by + bh / 2);
-    ctx.rotate((rot || 0) * Math.PI / 180);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.lineJoin = 'round';
-    var top = -(lines.length - 1) * size * 1.08 / 2;
-    lines.forEach(function (l, i) {
-      var ly = top + i * size * 1.08;
-      if (style === 'impact') {
-        ctx.lineWidth = Math.max(4, size / 6); ctx.strokeStyle = '#000'; ctx.strokeText(l, 0, ly);
-        ctx.fillStyle = '#fff';
-      } else {
-        ctx.fillStyle = '#000';
-      }
-      ctx.fillText(l, 0, ly);
-    });
-    ctx.restore();
-  }
-
-  // The Vibe's meme: template cropped to fill the panel (like a meme post), or with fit 'contain'
-  // shown whole with white caption bands. Captions on top.
-  // Caption boxes are fractions of the panel; all captions in one meme share a font size.
-  function drawMeme(ctx, card, img, x, y, w, h) {
-    ctx.fillStyle = INK; ctx.fillRect(x + 16, y + 16, w, h);
+  // Picture in a box: cropped to fill it, or whole and centred on white ('contain').
+  function picture(ctx, img, x, y, w, h, fit) {
     ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, h);
-    var ix = x + 4, iy = y + 4, iw = w - 8, ih = h - 8;
-    if (img) {
-      if (card.meme.fit === 'contain') {
-        // Whole image centred, white bands above and below for the captions.
-        var cs = Math.min(iw / img.width, ih / img.height);
-        ctx.drawImage(img, ix + (iw - img.width * cs) / 2, iy + (ih - img.height * cs) / 2, img.width * cs, img.height * cs);
-      } else {
-        var s = Math.max(iw / img.width, ih / img.height);
-        var sw = iw / s, sh = ih / s;
-        ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, ix, iy, iw, ih);
-      }
-      var boxes = card.meme.boxes.map(function (b) { return [ix + b[0] * iw, iy + b[1] * ih, b[2] * iw, b[3] * ih, b[4], b[5], b[6]]; });
-      var size = Math.min.apply(null, boxes.map(function (b) { return fitCaption(ctx, captionText(b[4], b[5]), b[2], b[3]); }));
-      boxes.forEach(function (b) { caption(ctx, b[4], b[0], b[1], b[2], b[3], b[5], b[6], size); });
+    if (!img) return;
+    if (fit === 'contain') {
+      var cs = Math.min(w / img.width, h / img.height);
+      ctx.drawImage(img, x + (w - img.width * cs) / 2, y + (h - img.height * cs) / 2, img.width * cs, img.height * cs);
+    } else {
+      var s = Math.max(w / img.width, h / img.height), sw = w / s, sh = h / s;
+      ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
     }
+  }
+
+  // "Lucia will appreciate this": a GTA 6-style mission pop-up over a map, drawn from scratch.
+  function gta(ctx, m, x, y, w, h) {
+    var g = ctx.createLinearGradient(x, y, x + w, y + h);
+    g.addColorStop(0, '#7fd1c7'); g.addColorStop(1, '#3f7fd8');
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3;
+    for (var i = -h; i < w; i += 90) { ctx.beginPath(); ctx.moveTo(x + i, y); ctx.lineTo(x + i + h * 0.6, y + h); ctx.stroke(); }
+    for (var j = 60; j < h; j += 110) { ctx.beginPath(); ctx.moveTo(x, y + j); ctx.lineTo(x + w, y + j + 40); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(244,226,170,.9)'; ctx.beginPath(); ctx.ellipse(x + w * 0.82, y + h * 0.18, 170, 90, -0.4, 0, Math.PI * 2); ctx.fill();
+
+    var bx = x + 40, bw = w - 80, pad = 34;
+    ctx.font = '62px ' + DISPLAY; var titleLines = wrap(ctx, m.title, bw - pad * 2 - 110);
+    ctx.font = '40px ' + MONO; var rewardLines = wrap(ctx, m.reward, bw - pad * 2 - 56);
+    ctx.font = '40px ' + MONO; var descLines = wrap(ctx, m.desc, bw - pad * 2);
+    var bh = pad + Math.max(96, titleLines.length * 66) + 56 + rewardLines.length * 50 + 24 + descLines.length * 52 + pad;
+    var by = y + (h - bh) / 2;
+    ctx.fillStyle = 'rgba(28,36,92,.94)'; ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = '#8fa6ff'; ctx.lineWidth = 4; ctx.strokeRect(bx, by, bw, bh);
+    // portrait chip
+    ctx.fillStyle = '#ff4fa3'; ctx.fillRect(bx + pad, by + pad, 92, 92);
+    ctx.fillStyle = '#fff'; ctx.font = '60px ' + DISPLAY; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('♥', bx + pad + 46, by + pad + 50);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff'; ctx.font = '62px ' + DISPLAY;
+    titleLines.forEach(function (l, i) { ctx.fillText(l, bx + pad + 116, by + pad + 64 + i * 66); });
+    var ty = by + pad + Math.max(96, titleLines.length * 66) + 56;
+    ctx.fillStyle = '#ff5fa8'; ctx.font = '44px ' + DISPLAY; ctx.fillText('+♥', bx + pad, ty + 4);
+    ctx.fillStyle = '#ffffff'; ctx.font = '40px ' + MONO;
+    rewardLines.forEach(function (l, i) { ctx.fillText(l, bx + pad + 78, ty + i * 50); });
+    ty += rewardLines.length * 50 + 24;
+    ctx.fillStyle = '#dfe5ff';
+    descLines.forEach(function (l, i) { ctx.fillText(l, bx + pad, ty + i * 52); });
+  }
+
+  // "Baby you buggin'": caption band, then the stacked black lyric boxes.
+  function buggin(ctx, m, x, y, w, h) {
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, h);
+    var th = band(ctx, m.top, x, y, w, 220);
+    var lines = ['Baby, you bugging', 'bugging', 'bugging', 'bu-bu-bugging'];
+    var size = 70, gap = 26, rowH = size + 40;
+    var total = lines.length * rowH + (lines.length - 1) * gap;
+    var ly = y + th + (h - th - total) / 2;
+    ctx.font = size + 'px ' + MONO;
+    lines.forEach(function (l, i) {
+      var tw = ctx.measureText(l).width;
+      ctx.fillStyle = '#000'; ctx.fillRect(x + 60, ly, tw + 44, rowH);
+      ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(l, x + 82, ly + rowH / 2 + 4);
+      ctx.textBaseline = 'alphabetic';
+      ly += rowH + gap;
+    });
+  }
+
+  // The Vibe's meme, inside the framed panel.
+  function drawMeme(ctx, card, img, x, y, w, h) {
+    var m = card.meme;
+    ctx.fillStyle = INK; ctx.fillRect(x + 16, y + 16, w, h);
+    var ix = x + 4, iy = y + 4, iw = w - 8, ih = h - 8;
+    ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
+    if (m.kind === 'gta') gta(ctx, m, ix, iy, iw, ih);
+    else if (m.kind === 'buggin') buggin(ctx, m, ix, iy, iw, ih);
+    else {
+      var th = m.top ? band(ctx, m.top, ix, iy, iw, 230, true) : 0;
+      var bh = m.bottom ? band(ctx, m.bottom, ix, iy, iw, 170, true) : 0;
+      picture(ctx, img, ix, iy + th, iw, ih - th - bh, m.fit);
+      if (m.top) band(ctx, m.top, ix, iy, iw, 230);
+      if (m.bottom) band(ctx, m.bottom, ix, iy + ih - bh, iw, 170);
+    }
+    ctx.restore();
     ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.strokeRect(x, y, w, h);
   }
 
@@ -177,11 +218,12 @@
     ]).catch(function () {});
   }
 
-  // Loads the web fonts and the meme template (same origin, so the canvas can still be
+  // Loads the web fonts and the meme picture if any (same origin, so the canvas can still be
   // exported), then draws. Resolves with the canvas.
   function render(canvas, card, opts) {
     var base = (opts && opts.assetBase) || 'assets/memes/';
-    return Promise.all([fontsReady(), loadImage(base + card.meme.img + '.jpg')]).then(function (r) {
+    var img = card.meme.img ? loadImage(base + card.meme.img + '.jpg') : Promise.resolve(null);
+    return Promise.all([fontsReady(), img]).then(function (r) {
       return draw(canvas, card, r[1], opts);
     });
   }

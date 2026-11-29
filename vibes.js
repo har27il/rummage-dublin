@@ -3,18 +3,19 @@
 
   // The four Vibes. Names, memes and callouts are gender-neutral; the shopping section the
   // Visitor picks (menswear / womenswear / both) only filters Cop or Drop.
-  // Memes are 2026 formats (researched Nov 2026: Know Your Meme, Give Up Internet!); images in assets/memes/.
+  // Memes are Oct–Nov 2026 formats (researched on Know Your Meme, Nov 2026); images in assets/memes/.
   // Each callout slot has two options so friends comparing cards don't all get the same lines.
   var VIBES = {
     y2k: {
       name: 'Y2K Chaos Agent',
       line: 'Low battery, high aura.',
       theme: { card: '#ff4fa3', ink: '#15101f' },
-      // Meme boxes: [x, y, w, h] as fractions of the meme panel, then text, style ('impact' = white
-      // outlined, 'plain' = black on white) and rotation in degrees. fit 'contain' = whole image with white bands.
+      // Memes (Nov 2026 formats). kind 'gta': a "Lucia will appreciate this" GTA 6 mission pop-up;
+      // 'buggin': the "Baby you buggin'" text stack; 'image': a picture from assets/memes/ with the
+      // caption in white bands above/below (never over faces). fit 'contain' shows the whole picture.
       memes: [
-        { img: 'black-cat-clapping', boxes: [[0.03, 0.03, 0.94, 0.24, 'me clapping for my own 47-photo dump', 'impact', 0]] },
-        { img: 'scientists-reveal-the-hi', fit: 'contain', boxes: [[0.03, 0.02, 0.94, 0.15, "what's in my 14,000 screenshots?", 'plain', 0], [0.03, 0.83, 0.94, 0.15, 'the same fit, 400 times', 'plain', 0]] }
+        { kind: 'gta', title: 'CHARGE YOUR PHONE', reward: 'Your camera roll will appreciate this', desc: 'Take 400 photos of the same fit on 2% battery' },
+        { kind: 'buggin', top: 'me when my mate posts the photo where I blinked:' }
       ],
       callouts: {
         'Toxic trait': ['thinks 2% battery is plenty for a night out', 'takes 400 photos, posts zero'],
@@ -29,8 +30,8 @@
       line: 'Your wardrobe has lore.',
       theme: { card: '#231d2b', ink: '#d7ff27' },
       memes: [
-        { img: 'punch-the-monkey', boxes: [[0.03, 0.03, 0.94, 0.24, 'me and my one hoodie vs. this entire week', 'impact', 0]] },
-        { img: 'tony-stark-head-turn', boxes: [[0.03, 0.03, 0.94, 0.24, "when they say they love the band but can't name one song", 'impact', 0]] }
+        { kind: 'gta', title: 'TOUCH GRASS', reward: 'Your one hoodie will appreciate this', desc: 'Walk home in the rain on purpose. Villain arc.' },
+        { kind: 'image', img: 'in-this-town', fit: 'contain', top: 'in this town everybody goes out partying except me', bottom: "(it's 9pm and I'm on the Losercore playlist)" }
       ],
       callouts: {
         'Toxic trait': ['says "I\'m not even hungry", then demolishes a 2am spice bag', 'replies to texts 3 business days later'],
@@ -45,8 +46,8 @@
       line: 'Quiet flex, loud knitwear.',
       theme: { card: '#f4ecd8', ink: '#173528' },
       memes: [
-        { img: 'gucci-morty', fit: 'contain', boxes: [[0.03, 0.02, 0.94, 0.15, '€12 in the bank', 'plain', 0], [0.03, 0.83, 0.94, 0.15, 'immeasurable aura', 'plain', 0]] },
-        { img: 'tony-stark-head-turn', boxes: [[0.03, 0.03, 0.94, 0.24, "when their 'heritage knit' is also from Penneys", 'impact', 0]] }
+        { kind: 'gta', title: 'GET A LITTLE TREAT', reward: 'Your bank will NOT appreciate this', desc: 'Buy a €5 oat latte and call it self-care' },
+        { kind: 'image', img: 'gucci-morty', fit: 'contain', top: '€12 in the bank', bottom: 'immeasurable aura' }
       ],
       callouts: {
         'Toxic trait': ['calls a €5 oat latte "a little treat". Daily.', 'says "notions" about everyone else\'s notions'],
@@ -61,8 +62,8 @@
       line: 'The graphic tee has entered the chat.',
       theme: { card: '#ff7a1a', ink: '#15101f' },
       memes: [
-        { img: 'tony-stark-head-turn', boxes: [[0.03, 0.03, 0.94, 0.24, "when someone's wearing the same kicks as you", 'impact', 0]] },
-        { img: 'punch-the-monkey', boxes: [[0.03, 0.03, 0.94, 0.24, 'me protecting my new Jordans from the rain', 'impact', 0]] }
+        { kind: 'gta', title: 'COP THE DROP', reward: 'Your rent will NOT appreciate this', desc: 'Queue 6 hours on Drury Street for a tote bag' },
+        { kind: 'image', img: 'not-me-nan', top: "me checking the 'Jordans' your cousin got on holiday:", bottom: "you're blatantly just not Jordans" }
       ],
       callouts: {
         'Toxic trait': ["won't walk in the rain if the kicks are new", 'checks resell prices before buying lunch'],

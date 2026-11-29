@@ -25,15 +25,31 @@ test('Cop or Drop always has at least 6 pieces, with no repeats', () => {
   }
 });
 
-test('card has a meme whose template file exists, and 4 callouts', () => {
+test('every meme is complete (and its picture exists), plus 4 callouts', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   for (const vibe of vibes) for (const section of Vibes.SECTIONS) {
     const card = Vibes.cardContent(products, vibe, section);
-    assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'memes', card.meme.img + '.jpg')), card.meme.img);
-    for (const b of card.meme.boxes) assert.ok(b[4] && b.slice(0, 4).every((n) => n >= 0 && n <= 1), `${vibe} ${b[4]}`);
+    const m = card.meme;
+    assert.ok(['gta', 'buggin', 'image'].includes(m.kind), `${vibe} ${m.kind}`);
+    if (m.kind === 'image') assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'memes', m.img + '.jpg')), m.img);
+    if (m.kind === 'gta') assert.ok(m.title && m.reward && m.desc);
+    if (m.kind !== 'gta') assert.ok(m.top);
     assert.deepEqual(card.callouts.map(([label]) => label), ['Toxic trait', 'Roman Empire', 'Red flag', 'Most likely to']);
     assert.ok(card.aura && card.stat.length === 2);
+  }
+});
+
+test('all 8 memes are complete', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  for (const vibe of vibes) {
+    assert.equal(Vibes.VIBES[vibe].memes.length, 2);
+    for (const m of Vibes.VIBES[vibe].memes) {
+      if (m.kind === 'image') assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'memes', m.img + '.jpg')), m.img);
+      else if (m.kind === 'gta') assert.ok(m.title && m.reward && m.desc, vibe);
+      else assert.equal(m.kind, 'buggin');
+    }
   }
 });
 
